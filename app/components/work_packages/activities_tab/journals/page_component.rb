@@ -35,6 +35,7 @@ module WorkPackages
         include OpPrimer::ComponentHelpers
         include OpTurbo::Streamable
         include WorkPackages::ActivitiesTab::SharedHelpers
+        include WorkPackages::ActivitiesTab::StimulusControllers
 
         def initialize(journals:, emoji_reactions:, page:, filter: :all)
           super
