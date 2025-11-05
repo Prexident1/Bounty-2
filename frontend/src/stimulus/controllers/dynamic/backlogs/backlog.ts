@@ -30,6 +30,10 @@ import { Burndown } from './burndown';
 import { EditableSprint } from './sprint';
 import { EditableStory, EditableStoryType } from './story';
 
+// jQuery and jQuery UI are loaded globally in init-vendors.ts
+declare const $: JQueryStatic;
+declare const jQuery: JQueryStatic;
+
 /******************************************
   BACKLOG
   A backlog is a visual representation of
@@ -73,12 +77,12 @@ export class Backlog {
     });
 
     // Observe menu items
-    this.$.find('.add_new_story').click(this.handleNewStoryClick);
+    this.$.find('.add_new_story').click((e) => this.handleNewStoryClick(e));
 
     if (this.isSprintBacklog()) {
-      new EditableSprint(this.getSprint()[0]);
+      const sprint = new EditableSprint(this.getSprint()[0]);
       this.burndown = new Burndown(this.$.find('.show_burndown_chart')[0]);
-      this.burndown.setSprintId(this.getSprint().data('this').getID());
+      this.burndown.setSprintId(parseInt(sprint.getID(), 10));
     }
 
     // Initialize each item in the backlog
@@ -127,8 +131,8 @@ export class Backlog {
     return this.$.children('.stories').first();
   }
 
-  handleNewStoryClick(e:JQuery.Event) {
-    const toggler = $(this).parents('.header').find('.toggler');
+  handleNewStoryClick(e:JQuery.TriggeredEvent) {
+    const toggler = $(e.currentTarget).parents('.header').find('.toggler');
     if (toggler.hasClass('closed')) {
       toggler.click();
     }
