@@ -54,6 +54,7 @@ module Journals
     end
 
     def call(notes: "", internal: false, cause: CauseOfChange::NoCause.new)
+      # binding.irb if $stop
       Journal.transaction do
         journal = create_journal(notes, internal, cause)
 
@@ -96,6 +97,7 @@ module Journals
       # that then e.g. leads to the later code thinking that a journal was
       # created.
       result = Journal.connection.uncached do
+        # binding.irb if $stop
         ::Journal
           .connection
           .select_one(create_sql)
@@ -375,8 +377,12 @@ module Journals
           RETURNING updated_at
         SQL
 
+        # keep_same_updated_at = journable.updated_at_previously_changed? && !journable.previously_new_record?
+        # comment/uncomment line above to test the new behavior
+        # comment/uncomment line below to test the original behavior
+        keep_same_updated_at = journable.updated_at_previously_changed?
         sanitize(sql,
-                 update_timestamp: journable.updated_at_previously_changed? ? journable.updated_at : nil,
+                 update_timestamp: keep_same_updated_at ? journable.updated_at : nil,
                  predecessor_timestamp: predecessor&.updated_at,
                  id: journable.id)
       else
