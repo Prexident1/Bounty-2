@@ -72,8 +72,7 @@ class RepresentedWebhookJob < WebhookJob
   end
 
   def user_for_representation
-    # Default implementation - subclasses can override
-    # User.current is nil in background jobs, so we fall back to User.system
+    # Default fallback for background jobs where User.current is nil
     User.system
   end
 

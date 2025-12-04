@@ -48,18 +48,12 @@ class WorkPackageWebhookJob < RepresentedWebhookJob
   end
 
   def project_id
-    # If journal present, get project_id through journable
-    # Otherwise resource is already the work package
+    # Get project_id through journable if journal present, otherwise use parent implementation
     journal ? resource.project_id : super
   end
 
   def user_for_representation
-    # Use the journal's user (the updater) if available
     # Fall back to User.system for backward compatibility or if user deleted
-    if journal&.user_id
-      User.find_by(id: journal.user_id) || User.system
-    else
-      User.system
-    end
+    journal&.user || User.system
   end
 end
