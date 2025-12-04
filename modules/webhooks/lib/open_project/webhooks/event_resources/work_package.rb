@@ -49,12 +49,12 @@ module OpenProject::Webhooks::EventResources
 
       protected
 
-      def handle_notification(payload, event_name)
-        action = payload[:journal].initial? ? "created" : "updated"
-        event_name = prefixed_event_name(action)
-        work_package = payload[:journal].journable
-        active_webhooks.with_event_name(event_name).pluck(:id).each do |id|
-          WorkPackageWebhookJob.perform_later(id, work_package, event_name)
+      def handle_notification(payload, _event_name)
+        journal = payload[:journal]
+        action = journal.initial? ? "created" : "updated"
+        webhook_event_name = prefixed_event_name(action)
+        active_webhooks.with_event_name(webhook_event_name).pluck(:id).each do |id|
+          WorkPackageWebhookJob.perform_later(id, journal, webhook_event_name)
         end
       end
     end
