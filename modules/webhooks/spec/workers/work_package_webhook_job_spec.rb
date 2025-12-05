@@ -245,7 +245,7 @@ RSpec.describe WorkPackageWebhookJob, :webmock, type: :model do
     end
   end
 
-  describe "triggering work package with journal and admin custom field (PR #18590 regression)" do
+  describe "triggering work package with journal and admin custom field (PR #16912 regression)" do
     shared_let(:project) { work_package.project }
     shared_let(:custom_field) do
       create(:project_custom_field, :string, admin_only: true, projects: [project])
