@@ -47,11 +47,6 @@ class WorkPackageWebhookJob < RepresentedWebhookJob
     ::API::V3::WorkPackages::WorkPackageRepresenter
   end
 
-  def project_id
-    # Get project_id through journable if journal present, otherwise use parent implementation
-    journal ? resource.project_id : super
-  end
-
   def user_for_representation
     # Fall back to User.system for backward compatibility or if user deleted
     journal&.user || User.system
