@@ -6,9 +6,9 @@
                action: 'submit->filter--filters-form#sendForm:prevent'
              }) do %>
   <fieldset class="advanced-filters--container">
-    <a title="<%= t('js.close_form_title') %>"
-       class="advanced-filters--close icon-context icon-close"
-       data-action="filter--filters-form#toggleDisplayFilters"></a>
+    <button title="<%= t('js.close_form_title') %>"
+       class="advanced-filters--close icon-context icon-close button--link"
+       data-action="filter--filters-form#toggleDisplayFilters"></button>
     <legend><%= t(:label_filter_plural) %></legend>
     <ul class="advanced-filters--filters">
       <% each_filter do |filter, filter_active, additional_options| %>
