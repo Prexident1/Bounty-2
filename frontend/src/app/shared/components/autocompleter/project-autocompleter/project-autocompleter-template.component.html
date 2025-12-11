@@ -3,7 +3,12 @@
   let-item
   let-clear="clear"
   >
-  <span class="ng-value-icon left" (click)="clear(item)">×</span>
+  <span class="ng-value-icon left"
+        role="button"
+        tabindex="0"
+        (click)="clear(item)"
+        (keydown.enter)="clear(item)"
+        (keydown.space)="clear(item)">×</span>
   <span class="ng-value-label">{{ item.name }}</span>
 </ng-template>
 

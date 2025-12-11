@@ -2,11 +2,11 @@
   <fieldset id="filters" class="advanced-filters--container">
     <legend [textContent]="text.selected_filter_list"></legend>
     @if (showCloseFilter) {
-      <a
+      <button
         [attr.title]="text.close_form"
-        class="advanced-filters--close icon-context icon-close"
+        class="advanced-filters--close icon-context icon-close button--link"
         (click)="closeFilter()">
-      </a>
+      </button>
     }
     <ul class="advanced-filters--filters">
       <li id="filter_search"

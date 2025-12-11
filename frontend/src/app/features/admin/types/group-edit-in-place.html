@@ -1,7 +1,11 @@
 @if (!editing) {
   <div
+    role="button"
     (click)="startEditing()"
+    (keydown.enter)="startEditing()"
+    (keydown.space)="startEditing()"
     [textContent]="name"
+    tabindex="0"
     class="group-edit-handler">
   </div>
 }
