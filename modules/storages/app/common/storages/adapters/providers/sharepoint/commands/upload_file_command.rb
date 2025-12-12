@@ -84,7 +84,7 @@ module Storages
               file_id = upload_response[:id]
 
               if file_id.blank?
-                return Failure(Results::Error.new(payload: upload_response, source: self.class,
+                return Failure(Results::Error.new(source: self.class, payload: upload_response,
                                                   code: :error))
               end
 
@@ -94,7 +94,7 @@ module Storages
             end
 
             def handle_response(response)
-              error = Results::Error.new(payload: response, source: self.class)
+              error = Results::Error.new(source: self.class, payload: response)
 
               case response
               in { status: 200..299 }
