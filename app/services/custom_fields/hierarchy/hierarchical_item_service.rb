@@ -90,8 +90,17 @@ module CustomFields
         # list and nil)
         item_ids = item.self_and_descendant_ids
         custom_field = item.root&.custom_field
-        if item.destroy
+
+        ActiveRecord::Base.transaction do
+          unless item.destroy
+            raise ActiveRecord::Rollback
+          end
+
           update_calculated_values_for_hierarchy(item_ids:, custom_field:)
+          remove_assigned_custom_values(custom_field_id: custom_field.id, item_ids:)
+        end
+
+        if item.destroyed?
           Success()
         else
           Failure(item.errors)
@@ -104,6 +113,14 @@ module CustomFields
       # @return [Success(Array<CustomField::Hierarchy::Item>)]
       def get_branch(item:)
         Success(item.self_and_ancestors.reverse)
+      end
+
+      # Gets all nodes in a tree from the item/node back to the root without the item/node itself.
+      # Ordered from root to leaf
+      # @param item [CustomField::Hierarchy::Item] the parent of the node
+      # @return [Success(Array<CustomField::Hierarchy::Item>)]
+      def get_ancestors(item:)
+        Success(item.ancestors.reverse)
       end
 
       # Gets all descendant nodes in a tree starting from the item/node.
@@ -192,6 +209,14 @@ module CustomFields
 
         update_position_cache(item.root)
         Success(item.reload)
+      end
+
+      def remove_assigned_custom_values(custom_field_id:, item_ids:)
+        CustomValue
+          .where(custom_field_id:, value: item_ids)
+          .delete_all
+      rescue ActiveRecord::ActiveRecordError
+        raise ActiveRecord::Rollback
       end
 
       def update_item_attributes(item:, attributes:)

@@ -30,15 +30,14 @@
 
 import { BlockNoteEditorOptions, BlockNoteSchema, filterSuggestionItems } from '@blocknote/core';
 import { User } from '@blocknote/core/comments';
-import * as blockNoteLocales from '@blocknote/core/locales';
 import { BlockNoteView } from '@blocknote/mantine';
 import { getDefaultReactSlashMenuItems, SuggestionMenuController, useCreateBlockNote } from '@blocknote/react';
 import { HocuspocusProvider } from '@hocuspocus/provider';
 import { IUploadFile } from 'core-app/core/upload/upload.service';
-import { LiveCollaborationManager } from 'core-stimulus/helpers/live-collaboration-helpers';
 import { initializeOpBlockNoteExtensions, openProjectWorkPackageBlockSpec, openProjectWorkPackageSlashMenu } from 'op-blocknote-extensions';
 import { firstValueFrom } from 'rxjs';
 import * as Y from 'yjs';
+import { BlockNoteLocaleResult, useBlockNoteLocale } from './hooks/useBlockNoteLocale';
 import { useCollaboration } from './hooks/useCollaboration';
 import { useOpTheme } from './hooks/useOpTheme';
 
@@ -72,17 +71,16 @@ export default function OpBlockNoteContainer({ inputField,
                                                attachmentsUploadUrl,
                                                attachmentsCollectionKey,
                                                hocuspocusProvider }:OpBlockNoteContainerProps) {
+  const { localeString, localeDictionary }:BlockNoteLocaleResult = useBlockNoteLocale(window.I18n.locale);
 
-  const userLocale = window.I18n.locale;
-  const blockNoteLocaleString = Object.keys(blockNoteLocales).includes(userLocale) ? userLocale : 'en';
-  const blockNoteLocale = blockNoteLocales[blockNoteLocaleString as keyof typeof blockNoteLocales];
+  initializeOpBlockNoteExtensions({ baseUrl: openProjectUrl, locale: localeString });
 
-  initializeOpBlockNoteExtensions({ baseUrl: openProjectUrl, locale: blockNoteLocaleString});
-
-  let doc = LiveCollaborationManager.ydoc;
+  let doc:Y.Doc;
 
   let editorParams:Partial<BlockNoteEditorOptions<typeof schema.blockSchema, typeof schema.inlineContentSchema, typeof schema.styleSchema>>;
   if(hocuspocusProvider) {
+    doc = hocuspocusProvider.document;
+
     editorParams = {
       schema,
       collaboration: {
@@ -95,10 +93,12 @@ export default function OpBlockNoteContainer({ inputField,
         } as unknown as CollaborativeUser,
         showCursorLabels: 'activity'
       },
-      dictionary: blockNoteLocale,
+      dictionary: localeDictionary,
       ...(isReadyForAttachmentUpload() && { uploadFile }),
     };
-  } else { // collaboration disabled
+  } else { // collaboration disabled (for test environments)
+    doc = new Y.Doc();
+
     if (inputText) {
       try {
         const update = Uint8Array.from(atob(inputText), c => c.charCodeAt(0));
@@ -119,7 +119,7 @@ export default function OpBlockNoteContainer({ inputField,
           color: '#333333',
         },
       },
-      dictionary: blockNoteLocale,
+      dictionary: localeDictionary,
       ...(isReadyForAttachmentUpload() && { uploadFile }),
     };
   }

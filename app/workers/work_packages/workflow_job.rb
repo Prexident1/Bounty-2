@@ -28,23 +28,19 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require Rails.root.join("db/migrate/migration_utils/permission_adder")
+module WorkPackages
+  class WorkflowJob < ApplicationJob
+    def perform(journal, changes)
+      work_package = journal.journable
+      process_artifact_changes(work_package, changes)
+    end
 
-class AddFromTemplatePermissionsToRolesWithAddPermissions < ActiveRecord::Migration[8.0]
-  def up
-    ::Migration::MigrationUtils::PermissionAdder.add(:add_project, :add_project_from_template)
-    ::Migration::MigrationUtils::PermissionAdder.add(:add_programs, :add_programs_from_template)
-    ::Migration::MigrationUtils::PermissionAdder.add(:add_portfolios, :add_portfolios_from_template)
-  end
+    private
 
-  def down
-    # Remove the permissions that were added
-    RolePermission.delete_by(
-      permission: %w(
-        add_project_from_template
-        add_programs_from_template
-        add_portfolios_from_template
-      )
-    )
+    def process_artifact_changes(work_package, changes)
+      Projects::CreationWizard::ReuploadArtifactOnStatusChangesService
+        .new(current_user: User.current, work_package:)
+        .call!(changes:)
+    end
   end
 end

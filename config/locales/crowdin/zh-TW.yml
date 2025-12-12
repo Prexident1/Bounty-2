@@ -164,9 +164,9 @@ zh-TW:
         title: "存取令牌列表"
     settings:
       new_project:
-        project_creation: "Project creation"
+        project_creation: "專案建立"
         notification_text_default: >
-          <p>Hello,</p> <p>A new project has been created: projectValue:name</p> <p>Thank you</p>
+          <p>您好，</p> <p>已建立新專案： projectValue:name</p> <p>謝謝</p>
     workflows:
       tabs:
         default_transitions: "預設轉換"
@@ -190,12 +190,12 @@ zh-TW:
       title: "隔離區文件"
       error_cannot_act_self: "無法隔離你上傳的檔案"
   attribute_help_texts:
-    caption: "This short version will be displayed as caption of the attribute."
-    note_public: "Any text and images you add to this field is publicly visible to all logged in users."
+    caption: "此簡短版本將顯示為屬性的標題。"
+    note_public: "您新增至此欄位的任何文字和影像，對所有登入的使用者都是公開可見的。"
     text_overview: "在此頁面，你可以替屬性頁面建立自訂說明文字。當建立完成後，這些文字在點擊相關屬性旁的求助圖示時顯示。"
     show_preview: "預覽文字"
     add_new: "新增說明文字"
-    edit_field_name: "Edit help text for %{attribute_field_name}"
+    edit_field_name: "編輯 %{attribute_field_name}的說明文字"
   background_jobs:
     status:
       error_requeue: "作業出現錯誤但重試中.錯誤訊息%{message}"
@@ -319,22 +319,22 @@ zh-TW:
           other: "%{count} 子項目"
       role_assignment:
         title: 角色分派
-        description: You can automatically grant a certain project role to any user assigned to this project attribute, regardless of that user’s original role in that project.
-        warning: Depending on the role selected below, the user assigned to this project attribute might gain significantly more permissions than they previously had, including the ability to add new members and elevate their role.
+        description: 您可以自動將某個專案角色授予指派給此專案屬性的任何使用者，不論該使用者在該專案中的原始角色為何。
+        warning: 根據下面選取的角色，指派給此專案屬性的使用者可能會獲得比之前多得多的權限，包括新增成員和提升角色的能力。
         role_field_label: "專案角色"
-        role_field_caption: This project role will automatically be granted to any user assigned to this project attribute
+        role_field_caption: 此專案角色將自動授予指派給此專案屬性的任何使用者
         review_hint: >
-          There are %{user_count} who are already assigned to this project attribute in various projects. They might get additional permissions and be added to projects they did not previously have access to.
-        review_button: Review users and permissions
+          有 %{user_count} 已在不同的專案中指定此專案屬性。他們可能會獲得額外的權限，並被加入之前沒有存取權限的專案。
+        review_button: 檢視使用者和權限
         dialog:
-          title: "Overview of users and permissions"
+          title: "使用者與權限概觀"
           change: 更換
           changes:
             new_member: 將新增為成員
             remove_member: 將被刪除成員資格
-            gain_and_lose_role: Will lose role ‘%{old_role}’ and gain role ‘%{new_role}’
-            gain_role: Will gain role ‘%{new_role}’
-            lose_role: Will lose role ‘%{old_role}’
+            gain_and_lose_role: 將失去角色 '%{old_role}「 並獲得角色 」%{new_role}'
+            gain_role: 將獲得角色 '%{new_role}'
+            lose_role: 將失去角色 '%{old_role}'
             no_change: 未變更
     text_add_new_custom_field: >
       要加入客製欄位至一個專案，您必須先建立欄位才能將它們加入至此專案。
@@ -458,7 +458,7 @@ zh-TW:
         label: 專案組合名稱篩選
         placeholder: 搜尋組合
       sub_items_html:
-        other: "<strong>%{count}</strong> sub-items"
+        other: "<strong>%{count}</strong>分項"
     lists:
       active: "封存組合"
       my: "我的專案組合"
@@ -476,14 +476,14 @@ zh-TW:
       work_package_file_links: "工作套件：檔案連結"
       work_package_shares: "工作套件：共享"
     create:
-      notification_email_subject: "Your project '%{project_name}' has been created"
-      complete_wizard_link: "Complete the %{artefact_name}"
+      notification_email_subject: "您的專案 '%{project_name}' 已建立"
+      complete_wizard_link: "完成 %{artefact_name}"
     delete:
       scheduled: "已經安排背景執行刪除任務。你將會收到結果通知。"
       schedule_failed: "專案無法刪除: %{errors}"
-      failed: "Deletion of project '%{name}' has failed"
-      failed_text: "The request to delete project '%{name}' has failed. The project was left archived."
-      completed: "Deletion of project '%{name}' completed"
+      failed: "刪除專案 '%{name}' 失敗"
+      failed_text: "刪除專案 '%{name}' 的請求失敗。該專案已存檔。"
+      completed: "刪除專案 '%{name}' 已完成"
       completed_text: "刪除專案 \"%{name}\" 的請求已經完成。"
       completed_text_children: "此外，下列子專案已被刪除："
     index:
@@ -528,14 +528,22 @@ zh-TW:
       change_identifier: 變更識別碼
       subitems:
         template_section: >
-          Select templates to be used when creating new subitems.
+          選取建立新子項時要使用的範本。
         project_template_label: "專案範本"
-        project_template_caption: "Select a template project to be used as the default for new subitems of this type."
-        program_template_label: "Template for programs"
-        program_template_caption: "Select a template program to be used as the default for new subitems of this type."
-        portfolio_template_label: "Template for portfolios"
-        portfolio_template_caption: "Select a template portfolio to be used as the default for new subitems of this type."
-        no_template: "No predefined template"
+        project_template_caption: "選取範本專案作為此類型新子項的預設值。"
+        program_template_label: "方案範本"
+        program_template_caption: "選擇範本程式，作為此類型新子項的預設值。"
+        portfolio_template_label: "模板化的專案組合"
+        portfolio_template_caption: "選擇範本組合，作為此類型新子項的預設值。"
+        no_template: "沒有預先定義的範本"
+      template:
+        menu_title: "範本"
+        title: "範本設定"
+        enable_failed: "啟用範本模式失敗。"
+        members:
+          excluded_roles_label: "套用範本時排除的角色"
+          excluded_roles_caption: >
+            從此範本建立新專案時，上面選取的角色將會省略。這可讓您根據專案角色選擇哪些成員將被排除在外。使用者可以為檢視目的存取範本，但不會被允許存取以此範本建立的新專案。
       actions:
         label_enable_all: "全部啟用"
         label_disable_all: "全部停用"
@@ -588,7 +596,7 @@ zh-TW:
       creation_wizard:
         export:
           description_attachment_export: "產生的產物將會以 PDF 附件的形式，儲存到該產物的工作套件中。"
-          description_file_link_export: "The artifact work package will have a file link to a PDF stored in an external file storage. Requires a working file storage with automatically-managed project folders for this project. At the moment only Nextcloud file storages are supported."
+          description_file_link_export: "該成品工作套件將會包含一個檔案連結，指向儲存在外部檔案儲存空間中的 PDF 檔案。這要求有一個具備檔案儲存功能的空間，並且其中有為此專案自動化管理的專案資料夾。目前僅支援 Nextcloud 檔案儲存空間。"
           description_file_storage_selection: "選擇應使用哪個已設定的外部檔案儲存空間。"
           external_file_storage: "外部存儲空間"
           label_artifact_export: "產物匯出"
@@ -604,12 +612,12 @@ zh-TW:
     wizard:
       sidebar_content_title: "內容"
       sections: "區段"
-      title: "Project initiation request"
+      title: "專案啟動請求"
       no_help_text: "此屬性未定義任何說明文字。"
-      success: "Project attributes saved and artifact work package created successfully."
+      success: "專案屬性已儲存，且成品工作套件已成功建立。"
       progress_label: "%{current} of %{total}"
-      create_artifact_work_package_error: "Failed to create artifact work package"
-      create_artifact_storage_error: "Failed to store artifact in file storage"
+      create_artifact_work_package_error: "建立成品工作套件失敗"
+      create_artifact_storage_error: "在檔案儲存中儲存工件失敗"
   lists:
     create:
       success: "修改後的清單已儲存為新清單"
@@ -775,7 +783,7 @@ zh-TW:
         required: "請選擇角色"
       message:
         label: "邀請訊息"
-        description: "我們會寄送一封電子郵件給使用者，您可以在此加入個人訊息。說明邀請的原因或提供一些有關專案的資訊，能夠幫助他們更順利開始使用。"
+        description: "We will send an email to the user, to which you can add a personal message here. An explanation for the invitation could be useful, or perhaps a bit of information regarding the project to help them get started."
       summary:
         next_button: "發送邀請函"
       success_message:
@@ -1061,12 +1069,12 @@ zh-TW:
     deletion_pending: "帳戶已排定刪除。請注意，此過程會在背景中進行。在完全刪除使用者之前，可能會花費一些時間。"
     deletion_info:
       data_consequences:
-        other: "All user-specific data will be deleted. The user's activity in shared views such as work packages and meetings will not be deleted but instead be associated with a generic 'Deleted user' that cannot be linked to the original account."
-        self: "All user-specific data will be deleted. Your activity in shared views such as work packages and meetings will not be deleted but instead be associated with a generic 'Deleted user' that cannot be linked to your original account."
-      heading: "Delete %{name}'s account?"
+        other: "所有使用者專屬資料將會被刪除。使用者在像是工作套件和會議等共享檢視中的活動將不會被刪除，而是會關聯到一個通用的「已刪除使用者」身分，且該身分無法連結回原始帳戶。"
+        self: "所有使用者專屬資料將會被刪除。您在像是工作套件和會議等共享檢視中的活動將不會被刪除，而是會關聯到一個通用的「已刪除使用者」身分，且該身分無法連結回您的原始帳戶。"
+      heading: "刪除 %{name} 的帳號？"
       login_consequences:
-        other: "This account will immediately be removed from the system and the user will no longer be able to log in with their credentials."
-        self: "Your account will immediately be removed from the system and you will no longer be able to log in using your credentials."
+        other: "此帳戶會立即從系統中移除，使用者將無法再使用其憑證登入。"
+        self: "您的帳戶將會立即從系統中移除，您也將無法再使用您的憑證登入。"
     error_inactive_activation_by_mail: >
       您的帳號尚未啟用。要啟用您的帳號，請點擊系統通過電子郵件發送給您的連結。
     error_inactive_manual_activation: >
@@ -1099,7 +1107,7 @@ zh-TW:
       attribute_help_text:
         attribute_name: "属性"
         help_text: "說明文字"
-        caption: "Caption"
+        caption: "說明"
       auth_provider:
         scim_clients: "SCIM 用戶端"
       calculated_value_error:
@@ -1341,7 +1349,7 @@ zh-TW:
         header_alerts: "提醒"
         button_update_look_and_feel: "更新介面與外觀"
         button_update_alerts: "更新提醒設定"
-        button_update_user_information: "Update profile"
+        button_update_user_information: "更新個人資料"
         comments_sorting: "顯示工作套件活動，排序方式為"
         disable_keyboard_shortcuts: "停用鍵盤快速鍵"
         disable_keyboard_shortcuts_caption_html: |-
@@ -1461,7 +1469,8 @@ zh-TW:
         not_a_datetime: "不是有效的日期時間。"
         not_a_number: "不是數字"
         not_allowed: "是無效的因為缺少權限"
-        not_json: "不是有效的 JSON 物件。"
+        not_json: "無法解析為 JSON。"
+        not_json_object: "不是 JSON 物件。"
         not_an_integer: "不是整數"
         not_an_iso_date: "不是有效日期。所需格式：YYYY-MM-DD。"
         not_same_project: "不屬於相同的專案"
@@ -1583,11 +1592,11 @@ zh-TW:
         project:
           archived_ancestor: "該專案已有一個存檔。"
           foreign_wps_reference_version: "非子孫專案中的工作套件參考該專案或其子孫專案的版本。"
-          cannot_be_assigned_to_artifact_work_package: "The chosen user is not allowed to be assigned to work packages."
+          cannot_be_assigned_to_artifact_work_package: "不允許指定所選使用者為工作套件。"
           attributes:
             base:
               archive_permission_missing_on_subprojects: "您沒有權限將所有子專案封存。請洽系統管理員。"
-              project_initiation_request_disabled: "Project initiation request is disabled. It must be enabled to create the artifact work package."
+              project_initiation_request_disabled: "專案啟動請求已被停用。必須啟用它才能建立成品工作套件。"
             types:
               in_use_by_work_packages: "%{types} 仍在被工作套件使用中"
             enabled_modules:
@@ -1819,7 +1828,7 @@ zh-TW:
     models:
       attachment: "檔案"
       attribute_help_text:
-        other: "Attribute help texts"
+        other: "屬性說明文字"
       auth_provider:
         other: "驗證提供者"
       category: "類別"
@@ -1868,7 +1877,7 @@ zh-TW:
       other: "以下的欄位有問題:"
     field_erroneous_label: "此欄位不正確: %{full_errors}\n請輸入一個有效的值！"
     messages:
-      must_be_template: "must be template"
+      must_be_template: "必須是模板"
       unsupported_storage_type: "不是支援的儲存類型。"
       storage_error: "儲存連線出錯。"
       invalid_input: "輸入無效。"
@@ -1998,7 +2007,7 @@ zh-TW:
     subject: "名稱"
     slug: "網址後綴"
     summary: "總覽"
-    template: "Template"
+    template: "範本"
     time_zone: "時區"
     text: "文字"
     title: "標題"
@@ -2099,6 +2108,7 @@ zh-TW:
   button_print: "列印"
   button_quote: "引言"
   button_remove: 刪除
+  button_remove_permanently: "永久移除"
   button_remove_reminder: "移除提醒"
   button_rename: "重新命名"
   button_replace: "取代"
@@ -2171,9 +2181,9 @@ zh-TW:
     copy_options:
       dependencies_label: "從專案複製"
   create_project:
-    attributes_heading: "Fill in this mandatory information to work on your projects."
+    attributes_heading: "填寫此必填資訊以進行專案工作。"
     template_label: "使用範本"
-    template_heading: "Select a project template to work with the most common project management methods, or create a project from scratch."
+    template_heading: "選擇專案範本以使用最常見的專案管理方法，或從頭建立專案。"
     copy_options:
       dependencies_label: "從範本複製"
     blank_template:
@@ -2181,12 +2191,12 @@ zh-TW:
       description: 從零開始。手動新增專案屬性、成員和模組。
     blank_description: 未提供說明。
   create_portfolio:
-    template_heading: "Select a portfolio template to work with the most common project management methods, or create a portfolio from scratch."
+    template_heading: "請選擇一個組合範本，以使用最常見的專案管理方法，或者從頭開始建立一個組合。"
     blank_template:
       label: "空白組合"
       description: 從零開始。手動新增組合屬性、成員和模組。
   create_program:
-    template_heading: "Select a program template to work with the most common project management methods, or create a program from scratch."
+    template_heading: "請選擇一個計畫範本，以使用最常見的專案管理方法，或者從頭開始建立一個計畫。"
     blank_template:
       label: "空白方案"
       description: 從零開始手動新增方案屬性、成員和模組。
@@ -2343,7 +2353,7 @@ zh-TW:
       nextcloud_sso: Nextcloud 儲存空間的單一登入(SSO)
       one_drive_sharepoint_file_storage: OneDrive/SharePoint 檔案儲存
       placeholder_users: 佔位符使用者
-      portfolio_management: Portfolio management
+      portfolio_management: 組合管理
       project_list_sharing: 專案清單分享
       readonly_work_packages: 唯讀工作套件
       scim_api: SCIM 伺服器 API
@@ -2437,7 +2447,7 @@ zh-TW:
         title: "只讓少數人能看到的內部備註"
         description: " "
       portfolio_management:
-        description: Organize your work effectively by creating portfolios and programs with the portfolio management module.
+        description: 透過將專案組織成投資組合與計畫，讓你的專案與策略目標保持一致。
     teaser:
       title:
         other: "%{count} %{trial_plan} 試用令牌所剩天數"
@@ -2722,15 +2732,19 @@ zh-TW:
         learn_about: "進一步瞭解所有新功能"
         missing: "目前還沒有突出顯示的功能。"
         #We need to include the version to invalidate outdated translations in other locales
-        "16_6":
+        "17_0":
           new_features_title: >
             該版本包含多種新功能和改進，例如：
           new_features_list:
-            line_0: 專案評估和評分的計算值（企業附加元件）。
-            line_1: 專案屬性類型層級。
-            line_2: 影響力極大的效能更新。
-            line_3: 文件模組新增索引頁。
-            line_4: 可更改自訂欄位項目的父項。
+            line_0: 即時文件協作。
+            line_1: 有能力將相關專案架構為計畫和組合，使其專注於策略目標（企業附加元件）。
+            line_2: 透過草稿模式、簡報模式、增強成果和 iCal 訂閱功能，提供更佳的會議管理。
+            line_3: 更新 SharePoint 整合，提供更多限制性權限 (企業附加元件)。
+            line_4: 重新設計的專案總覽，新增標籤、可設定的小工具，並改善版面設計。
+            line_5: 可選擇更嚴格地保護不在同一專案中工作的使用者的隱私。
+            line_6: 改善專案建立流程，提供更好的範本選擇。
+            line_7: 更聰明的全局搜尋，包括類型和狀態，提高多種自動完成工具的精確度。
+            line_8: 改善 ALT 文字的可讀性，並改善圖表顏色。
     links:
       upgrade_enterprise_edition: "升級到企業版"
       postgres_migration: "將您的安裝遷移到 PostgreSQL"
@@ -3329,14 +3343,14 @@ zh-TW:
   label_project_attribute_manage_link: "管理專案屬性"
   label_project_count: "專案總數"
   label_project_copy_notifications: "在專案複製期間發送電子郵件通知"
-  label_project_initiation_export_pdf: "Export PDF for %{project_creation_name}"
+  label_project_initiation_export_pdf: "匯出 PDF 至 %{project_creation_name}"
   label_project_latest: "最新的專案"
   label_project_default_type: "允許空類型"
   label_project_hierarchy: "專案結構"
   label_project_mappings: "專案"
   label_project_new: "新增專案"
-  label_project_initiation_request: "New project initiation request"
-  label_project_creation_wizard: "New project creation wizard"
+  label_project_initiation_request: "新專案啟動請求"
+  label_project_creation_wizard: "新專案建立精靈"
   label_project_mandate: "新的專案任務"
   label_project_plural: "專案"
   label_project_list_plural: "專案列表"
@@ -3438,7 +3452,7 @@ zh-TW:
   label_subproject: "子專案"
   label_subproject_new: "新增子專案"
   label_subproject_plural: "子專案"
-  label_subitems: "Subitems"
+  label_subitems: "子項目"
   label_subtask_plural: "子任務"
   label_summary: "總覽"
   label_system: "系统"
@@ -3447,7 +3461,7 @@ zh-TW:
   label_tag: "標記"
   label_team_planner: "團隊規劃"
   label_template: "模板"
-  label_templates: "Templates"
+  label_templates: "範本"
   label_text: "長文字"
   label_this_month: "本月"
   label_this_week: "本週"
@@ -3856,9 +3870,6 @@ zh-TW:
   permission_add_project: "建立專案"
   permission_add_portfolios: "建立投資組合"
   permission_add_programs: "建立方案"
-  permission_add_project_from_template: "從範本建立專案"
-  permission_add_portfolios_from_template: "從範本建立專案組合"
-  permission_add_programs_from_template: "從範本建立方案"
   permission_add_work_package_attachments: "新增附件"
   permission_add_work_package_attachments_explanation: "允許在沒有編輯工作套件權限的情況下新增附件"
   permission_add_internal_comments: "撰寫內部留言"
@@ -3876,6 +3887,7 @@ zh-TW:
   permission_comment_news: "在「最新消息」留言"
   permission_commit_access: "讀/寫 權限版本庫 (Commit)"
   permission_copy_projects: "複製專案"
+  permission_copy_projects_explanation: "在範本專案中，此權限具有次要功能，它允許建立源自範本的新專案。"
   permission_copy_work_packages: "複製工作套件"
   permission_create_backup: "建立備份"
   permission_delete_work_package_watchers: "刪除監看者"
@@ -3973,9 +3985,9 @@ zh-TW:
     default: "-"
   portfolio:
     count:
-      zero: "0 portfolios"
-      one: "1 portfolio"
-      other: "%{count} portfolios"
+      zero: "0 個組合"
+      one: "1 個組合"
+      other: "%{count} 組合"
   program:
     count:
       zero: "0 個方案"
@@ -4010,7 +4022,7 @@ zh-TW:
       title: 修改專案的識別
     not_available: "無專案"
     template:
-      copying_title: "Applying template"
+      copying_title: "套用範本"
       copying: >
         依照專案範本創立專案中.完成後會以電郵通知。
       use_template: "使用範本"
@@ -4178,6 +4190,7 @@ zh-TW:
   setting_emails_salutation: "郵件稱呼"
   setting_oauth_allow_remapping_of_existing_users: "允許重新對應現有使用者"
   setting_sendmail_location: "Sendmail 的執行位置"
+  setting_sendmail_arguments: "Sendmail 的參數"
   setting_smtp_enable_starttls_auto: "如果可用將自動使用 STARTTLS"
   setting_smtp_ssl: "SSL 連線"
   setting_smtp_address: "SMTP 伺服器"
@@ -4266,8 +4279,8 @@ zh-TW:
   setting_mail_handler_body_delimiter_regex: "清空符合正規表達式的電子郵件"
   setting_mail_handler_ignore_filenames: "依附件名稱排除"
   setting_new_project_user_role_id: "非管理員用户新建專案時將被赋予的（在該專案中的）角色"
-  setting_new_project_send_confirmation_email: "Send notification to author when creating a new project"
-  setting_new_project_notification_text: "Notification text"
+  setting_new_project_send_confirmation_email: "建立新專案時傳送通知給作者"
+  setting_new_project_notification_text: "通知文字"
   setting_password_active_rules: "啟用字元類別"
   setting_password_count_former_banned: "禁止重複使用最近被使用的密碼次數"
   setting_password_days_valid: "在經過多少天後強制執行密碼變更"
@@ -4340,6 +4353,9 @@ zh-TW:
   setting_work_package_list_default_highlighted_attributes: "預設顯眼屬性"
   setting_working_days: "工作日"
   settings:
+    errors:
+      not_writable: "此設定不可寫入，只能由系統管理員變更。"
+      failed_to_update: "設定「'%{name}」 無法更新： %{message}"
     authentication:
       login: "登入"
       registration: "註冊"
@@ -4423,20 +4439,21 @@ zh-TW:
               label: "側邊欄"
               description: "將所有專案屬性加入專案總覽中右側面板內的區段。"
     project_initiation_request:
-      header_description: "OpenProject can generate a step-by-step wizard to help project managers fill out a project initiation request. You can choose which project attributes should be included and what to do with the output document."
+      header_description: >
+        OpenProject 可以產生逐步操作精靈，協助專案經理填寫專案啟動申請。你可以選擇要包含哪些專案屬性，並產出 PDF 成果檔。
       status:
-        submitted: "%{wizard_name} has been submitted"
-        submitted_description: "Click the button below to go to the work package for the submission process."
-        submitted_button: "Open submission request"
-        not_completed: "%{wizard_name} not yet completed"
-        not_completed_description: "Provide the necessary information by filling the attributes and get the project started."
+        submitted: "%{wizard_name} 已提交"
+        submitted_description: "請點擊下方的按鈕，以前往提交流程的工作套件。"
+        submitted_button: "開放提交請求"
+        not_completed: "%{wizard_name} 尚未完成"
+        not_completed_description: "填寫屬性以提供必要資訊，然後開始專案。"
       wizard_status_button:
-        project_initiation_request: "Open project initiation request"
-        project_creation_wizard: "Open project creation wizard"
-        project_mandate: "Open project mandate"
+        project_initiation_request: "開啟專案啟動請求"
+        project_creation_wizard: "開啟專案建立精靈"
+        project_mandate: "專案啟動授權"
       blankslate:
         title: "啟動請求尚未啟用"
-        description: "OpenProject can generate a step-by-step wizard to help project managers fill out a project initiation request. You can choose which project attributes should be included and what to do with the output document. Enable it here to start configuring the wizard."
+        description: "OpenProject 可以生成一個逐步引導精靈，來協助專案經理填寫專案啟動請求。您可以選擇應包含哪些專案屬性，以及如何處理輸出的文件。在此處啟用它，即可開始配置該精靈。"
       disable_dialog:
         title: "停用專案啟動請求"
         heading: "停用此專案啟動請求？"
@@ -4444,22 +4461,22 @@ zh-TW:
         checkbox_message: "我了解此行動是不可逆轉的"
       name:
         artifact_name: "產物名稱"
-        artifact_name_caption: "Choose the name for this artifact that your project management framework recommends."
+        artifact_name_caption: "請選擇您的專案管理框架所建議的成品名稱。"
         options:
           project_initiation_request: "專案啟動請求"
           project_creation_wizard: "專案建立精靈"
           project_mandate: "項目任務"
       submission:
         description_template: >
-          **This work package was automatically created upon completion of the %{wizard_name} workflow.** A PDF artefact containing all submitted information has been generated and attached to this work package for reference and audit purposes. If you need to update or re-run the initiation steps, you can reopen the wizard at any time by using the link below:
-        description: "When a user submits a project initiation request, a new work package will be created with the request artifact attached as a PDF file. The settings below define the type, status and assignee for this new work package."
+          **此工作套件是在 %{wizard_name} 工作流程完成後自動建立的。** 一個包含所有提交資訊的 PDF 成品已經生成，並附加到此工作套件中，以供參考和稽核之用。 如果您需要更新或重新執行啟動步驟，您可以隨時使用下方的連結重新開啟該精靈：
+        description: "當使用者提交專案啟動請求時，將會建立一個新的工作套件，並將請求成品以 PDF 檔案的形式附加到其中。下方的設定將定義這個新工作套件的類型、狀態和指派對象。"
         work_package_type: "工作套件類型"
-        work_package_type_caption: "The work package type that should be used to store the completed artifact."
+        work_package_type_caption: "應用於儲存已完成成品之工作套件的類型。"
         status_when_submitted: "提交時的狀態"
         status_when_submitted_caption: "提交請求後，產生的工作套件將轉換到的狀態。"
         send_confirmation_email: "向提交專案啟動請求的使用者傳送確認電子郵件"
         assignee: "提交時的執行者"
-        assignee_caption: "The user or group assigned to this project attribute will also become the assignee of the new work package."
+        assignee_caption_html: "被指派到此專案屬性的使用者或群組，將同時成為新工作套件的受指派人。此清單僅包含類型為 <i>User</i> 的啟用中專案屬性。"
         confirmation_email_text: "確認電子郵件文字"
         confirmation_email_default: "您已提交 %{project_name} 的專案啟動請求，目前正等待審核。\n請點擊下方連結以存取包含您請求的工作套件。"
         work_package_comment: "工作套件留言"
@@ -4541,7 +4558,7 @@ zh-TW:
   text_project_custom_field_html: >
     企業版將為項目的自定義字段添加以下其他附加組件：<br> <ul> <li><b>在項目列表中添加項目自定義字段，以創建項目組合視圖</b></li> </ul>
   text_custom_logo_instructions: >
-    The logo automatically scales to fit the header. For best results, upload a white logo on a transparent 130×47px image. You can add as much spacing inside that image as you like.
+    標誌會自動縮放以適應頁首 (Header) 空間。為了達到最佳效果，請上傳一個白色標誌，並置於透明的 130×47 像素圖像上。您可以在該圖像內部添加任意多您想要的間距。
   text_custom_export_logo_instructions: >
     這是出現在 PDF 匯出中的Logo。 它必須是 PNG 或 JPEG 影像檔。 建議在透明或白色背景上使用黑色或彩色標誌。
   text_custom_export_cover_instructions: >
@@ -4617,6 +4634,7 @@ zh-TW:
     注：如果啓用，這會在 <a href="%{information_panel_path}">%{information_panel_label}</a> 管理面板中和首頁上顯示一個包含您的安裝狀態的徽章。徽章僅向管理員顯示。<br/>徽章將根據官方的 OpenProject 版本數據庫檢查您當前的 OpenProject 版本，提醒您是否存在任何更新或已知漏洞。如需詳細瞭解檢查可以提供哪些信息，需要哪些數據來提供可用更新，以及如何禁用此檢查，請訪問<a href="%{more_info_url}">配置文檔</a>。
   text_own_membership_delete_confirmation: "您將要刪除部分或全部權限, 之後可能無法再編輯此專案。\n是否要繼續？"
   text_permanent_delete_confirmation_checkbox_label: "我了解此刪除無法逆轉"
+  text_permanent_remove_confirmation_checkbox_label: "我了解此移除無法逆轉"
   text_plugin_assets_writable: "Plugin 資產目錄可寫"
   text_powered_by: "由 %{link} 提供"
   text_project_identifier_info: "僅允許小寫字母(a-z)、數字、破折號(-) 及底線(_)，且必須以小寫字母開頭。"
@@ -4929,7 +4947,7 @@ zh-TW:
       unable_to_create_attachment: "無法創建附件"
       unable_to_create_attachment_permissions: "缺乏檔案系統權限，無法儲存此附件"
       user:
-        name_readonly: "The name attribute is read-only. Changes can be written through the attributes firstname and lastname."
+        name_readonly: "名稱屬性是唯讀的。更改可以透過 firstname (名字) 和 lastname (姓氏) 屬性來寫入。"
       render:
         context_not_parsable: "提供的對應文不是指向資源的連結。"
         unsupported_context: "所提供的資源不受相對應支援。"
@@ -4944,10 +4962,10 @@ zh-TW:
     resources:
       schema: "架構"
     undisclosed:
-      parent: Undisclosed - The parent is invisible because of lacking permissions.
-      project: Undisclosed - The project is invisible because of lacking permissions.
+      parent: Undisclosed - 專案因缺乏權限而不見。
+      project: Undisclosed - 專案因缺乏權限而不見。
       ancestor: 未公開 - 由於缺少權限，上級不可見。
-      definingProject: Undisclosed - The project is invisible because of lacking permissions.
+      definingProject: Undisclosed - 專案因缺乏權限而不見。
   doorkeeper:
     pre_authorization:
       status: "提前授權"

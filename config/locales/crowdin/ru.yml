@@ -164,9 +164,9 @@ ru:
         title: "Таблица токенов доступа"
     settings:
       new_project:
-        project_creation: "Project creation"
+        project_creation: "Создание проекта"
         notification_text_default: >
-          <p>Hello,</p> <p>A new project has been created: projectValue:name</p> <p>Thank you</p>
+          <p>Здравствуйте,</p> <p>Был создан новый проект: projectValue:name</p> <p>Спасибо</p>
     workflows:
       tabs:
         default_transitions: "Переходы по умолчанию"
@@ -190,12 +190,12 @@ ru:
       title: "Вложения в карантине"
       error_cannot_act_self: "Невозможно выполнить действия с собственными загруженными файлами."
   attribute_help_texts:
-    caption: "This short version will be displayed as caption of the attribute."
-    note_public: "Any text and images you add to this field is publicly visible to all logged in users."
+    caption: "Эта краткая версия будет отображаться в качестве заголовка атрибута."
+    note_public: "Любой текст и изображения, которые вы добавляете в это поле, видны всем аутентифицированным пользователям."
     text_overview: "В этом представлении можно создать пользовательскую текстовую справку для атрибутов представления. При ее наличии, она будет показана по клику по значку справки возле атрибута."
     show_preview: "Предпросмотр текста"
     add_new: "Добавить текст справки"
-    edit_field_name: "Edit help text for %{attribute_field_name}"
+    edit_field_name: "Редактировать текст справки для %{attribute_field_name}"
   background_jobs:
     status:
       error_requeue: "Осуществляется повторный запуск задания, т.к. предыдущий завершился с ошибкой: %{message}"
@@ -318,24 +318,24 @@ ru:
           one: 1 подпункт
           other: "%{count} подпунктов"
       role_assignment:
-        title: Role Assignment
-        description: You can automatically grant a certain project role to any user assigned to this project attribute, regardless of that user’s original role in that project.
-        warning: Depending on the role selected below, the user assigned to this project attribute might gain significantly more permissions than they previously had, including the ability to add new members and elevate their role.
-        role_field_label: "Project Role"
-        role_field_caption: This project role will automatically be granted to any user assigned to this project attribute
+        title: Назначение ролей
+        description: Вы можете автоматически предоставить определенную роль проекта любому пользователю, назначенному на этот атрибут проекта, независимо от первоначальной роли этого пользователя в проекте.
+        warning: В зависимости от роли, выбранной ниже, пользователь, назначенный на этот атрибут проекта, может получить значительно больше прав, чем имел ранее, включая возможность добавлять новых участников и повышать свою роль.
+        role_field_label: "Роль в проекте"
+        role_field_caption: Эта роль проекта будет автоматически предоставлена любому пользователю, назначенному на этот атрибут проекта
         review_hint: >
-          There are %{user_count} who are already assigned to this project attribute in various projects. They might get additional permissions and be added to projects they did not previously have access to.
-        review_button: Review users and permissions
+          Есть %{user_count} пользователей, которые уже назначены на этот атрибут проекта в различных проектах. Они могут получить дополнительные полномочия и быть добавлены в проекты, к которым раньше не имели доступа.
+        review_button: Просмотр пользователей и разрешений
         dialog:
-          title: "Overview of users and permissions"
-          change: Change
+          title: "Обзор пользователей и разрешений"
+          change: Изменить
           changes:
-            new_member: Will be added as a member
-            remove_member: Will be removed as a member
-            gain_and_lose_role: Will lose role ‘%{old_role}’ and gain role ‘%{new_role}’
-            gain_role: Will gain role ‘%{new_role}’
-            lose_role: Will lose role ‘%{old_role}’
-            no_change: No changes
+            new_member: Будет добавлен как участник
+            remove_member: Будет удален как участник
+            gain_and_lose_role: Потеряет роль ‘%{old_role}’ и получит роль ‘%{new_role}’
+            gain_role: Получит роль '%{new_role}'
+            lose_role: Потеряет роль '%{old_role}'
+            no_change: Без изменений
     text_add_new_custom_field: >
       Прежде чем добавлять настраиваемые поля в проект, нужно создать их.
     is_enabled_globally: "Разрешено в глобальном масштабе"
@@ -346,7 +346,7 @@ ru:
     reorder_confirmation: "Внимание: Текущий порядок доступных значений будет утерян. Продолжить?"
     placeholder_version_select: "Сначала необходимо выбрать пакет работ или проект"
     calculated_field_not_editable: "Не редактируемый атрибут. Это значение рассчитывается автоматически."
-    no_role_assigment: "No role assignment"
+    no_role_assigment: "Роль не назначена"
     instructions:
       is_required: "Отметьте настраиваемое поле как обязательное. Это сделает обязательным его заполнение при создании новых ресурсов. Существующие ресурсы не будут требовать ввода значения при обновлении."
       is_required_for_project: "Отметьте, чтобы включить этот атрибут и сделать его необходимым во всех проектах. Это не может быть отменено для отдельных проектов. Существующие проекты не будут требовать этого значения при обновлении."
@@ -459,8 +459,8 @@ ru:
         placeholder: Поиск портфолио
       sub_items_html:
         one: "<strong>1</strong> подпункт"
-        few: "<strong>%{count}</strong> sub-items"
-        many: "<strong>%{count}</strong> sub-items"
+        few: "<strong>%{count}</strong> подпункта"
+        many: "<strong>%{count}</strong> подпунктов"
         other: "<strong>%{count}</strong> подпунктов"
     lists:
       active: "Активные портфолио"
@@ -539,6 +539,14 @@ ru:
         portfolio_template_label: "Шаблон для портфолио"
         portfolio_template_caption: "Выберите шаблон портфолио, который будет использоваться по умолчанию для новых подпунктов этого типа."
         no_template: "Нет предопределенного шаблона"
+      template:
+        menu_title: "Template"
+        title: "Template settings"
+        enable_failed: "Failed to enable template mode."
+        members:
+          excluded_roles_label: "Roles to exclude when template is applied"
+          excluded_roles_caption: >
+            When creating a new project from this template, the roles selected above will be omitted. This allows you to select which members will be excluded based on their project roles. Users can then access the template for viewing purposes without being granted access to new projects created from it.
       actions:
         label_enable_all: "Включить всё"
         label_disable_all: "Выключить всё"
@@ -796,7 +804,7 @@ ru:
         required: "Пожалуйста, выберите роль"
       message:
         label: "Сообщение о приглашении"
-        description: "Мы отправим пользователю электронное письмо, к которому вы можете что-нибудь добавить. Приглашение облегчит им начало работы, если у них будет немного информации о проекте."
+        description: "We will send an email to the user, to which you can add a personal message here. An explanation for the invitation could be useful, or perhaps a bit of information regarding the project to help them get started."
       summary:
         next_button: "Отправить приглашение"
       success_message:
@@ -1244,10 +1252,10 @@ ru:
         project_creation_wizard_assignee_custom_field: "Назначенный при отправке"
         project_creation_wizard_notification_text: "Текст уведомления"
         project_creation_wizard_send_confirmation_email: "Подтверждающее письмо"
-        project_creation_wizard_status_when_submitted: "Status when submitted"
-        project_creation_wizard_work_package_comment: "Work package comment"
-        project_creation_wizard_work_package_type: "Work package type"
-        template: "Template"
+        project_creation_wizard_status_when_submitted: "Статус при отправке"
+        project_creation_wizard_work_package_comment: "Комментарий к пакету работ"
+        project_creation_wizard_work_package_type: "Тип пакета работ"
+        template: "Шаблон"
         templated: "Проект шаблона"
         templated_value:
           true: "помечено как шаблон"
@@ -1260,7 +1268,7 @@ ru:
         is_required: "Требуется для всех проектов"
         custom_field_section: Раздел
       subproject_template_assignment:
-        workspace_type: "Workspace type"
+        workspace_type: "Тип рабочего пространства"
       project/phase:
         date_range: "Диапазон дат"
         definition: "Описание"
@@ -1370,7 +1378,7 @@ ru:
         header_alerts: "Оповещения"
         button_update_look_and_feel: "Обновить оформление"
         button_update_alerts: "Обновить оповещения"
-        button_update_user_information: "Update profile"
+        button_update_user_information: "Обновить профиль"
         comments_sorting: "Отображение активности пакета работ, отсортированной по"
         disable_keyboard_shortcuts: "Отключить горячие клавиши"
         disable_keyboard_shortcuts_caption_html: |-
@@ -1490,7 +1498,8 @@ ru:
         not_a_datetime: "дата и время не являются допустимыми."
         not_a_number: "не является числом."
         not_allowed: "неверно, ввиду отсутствия прав."
-        not_json: "не является допустимым объектом JSON."
+        not_json: "не может быть разобран как JSON."
+        not_json_object: "не является объектом JSON."
         not_an_integer: "не является целым числом."
         not_an_iso_date: "недопустимая дата. Требуемый формат: гггг-мм-дд."
         not_same_project: "не принадлежит тому же проекту."
@@ -1533,7 +1542,7 @@ ru:
               minimum: "необходимо включить хотя бы один фильтр для основного, контекста или id с оператором '='."
         custom_field:
           at_least_one_custom_option: "По крайней мере один параметр должен быть доступен."
-          previous_custom_field_recalculation_unprocessed: "The recalculation of previous changes for this custom field have not been applied yet, please try again in a few minutes."
+          previous_custom_field_recalculation_unprocessed: "Пересчет предыдущих изменений для этого пользовательского поля еще не был применен, пожалуйста, повторите попытку через несколько минут."
           referenced_in_other_fields_html:
             one: "%{name} используется для расчета атрибута проекта %{links}."
             few: "%{name} is used in project attribute calculations: %{links}."
@@ -1615,11 +1624,11 @@ ru:
         project:
           archived_ancestor: "В проекте есть архивированный предок."
           foreign_wps_reference_version: "Комплексы работ в проектах, не расположенных по убыванию, ссылаются на версии проекта или его производных."
-          cannot_be_assigned_to_artifact_work_package: "The chosen user is not allowed to be assigned to work packages."
+          cannot_be_assigned_to_artifact_work_package: "Выбранный пользователь не может быть назначен пакетам работ."
           attributes:
             base:
               archive_permission_missing_on_subprojects: "У вас нет разрешений, необходимых для архивирования всех подпроектов. Обратитесь к администратору."
-              project_initiation_request_disabled: "Project initiation request is disabled. It must be enabled to create the artifact work package."
+              project_initiation_request_disabled: "Запрос на инициирование проекта отключен. Он должен быть включен, чтобы создать рабочий пакет артефактов."
             types:
               in_use_by_work_packages: "всё ещё используются в пакетах работ: %{types}"
             enabled_modules:
@@ -1791,7 +1800,7 @@ ru:
               cant_exceed_work: "не может быть больше, чем Предполагаемое время."
               must_be_set_when_work_is_set: "требуется, если установлен параметр Предполагаемое время."
               must_be_set_when_work_and_percent_complete_are_set: "требуется, если установлены параметры Предполагаемое время и % завершения."
-              must_be_set_to_zero_hours_when_work_is_set_and_percent_complete_is_100p: '>- must be 0h when Work is set and % Complete is 100%.'
+              must_be_set_to_zero_hours_when_work_is_set_and_percent_complete_is_100p: '>- должно быть равно 0ч, если параметр Работа установлен и % завершения равен 100%.'
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: >-
                 должно быть пустым, если параметр Предполагаемое время не установлен, а % завершения равен 100%.
           readonly_status: "Пакет работ находится в статусе доступном только для чтения, поэтому его атрибуты не могут быть изменены."
@@ -1857,10 +1866,10 @@ ru:
     models:
       attachment: "Файл"
       attribute_help_text:
-        one: "Attribute help text"
+        one: "Текст справки атрибута"
         few: "Attribute help texts"
         many: "Attribute help texts"
-        other: "Attribute help texts"
+        other: "Тексты справки атрибутов"
       auth_provider:
         one: "Провайдер аутентификации"
         few: "Authentication providers"
@@ -1942,10 +1951,10 @@ ru:
       other: "Кроме того, возникли проблемы с полями:"
     field_erroneous_label: "Значение этого поля неверно: %{full_errors}. Пожалуйста, введите верное значение."
     messages:
-      must_be_template: "must be template"
-      unsupported_storage_type: "is not a supported storage type."
-      storage_error: "There was an error with the storage connection."
-      invalid_input: "The input is invalid."
+      must_be_template: "должен быть шаблоном"
+      unsupported_storage_type: "не является поддерживаемым типом хранения."
+      storage_error: "Произошла ошибка при подключении к хранилищу."
+      invalid_input: "Введены неверные данные."
   activity:
     item:
       created_by_on: "создано %{user} %{datetime}"
@@ -2078,7 +2087,7 @@ ru:
     subject: "Тема"
     slug: "Уникальный идентификатор"
     summary: "Сводка"
-    template: "Template"
+    template: "Шаблон"
     time_zone: "Часовой пояс"
     text: "Текст"
     title: "Заголовок"
@@ -2149,7 +2158,7 @@ ru:
   button_collapse_all: "Свернуть все"
   button_configure: "Настройка"
   button_continue: "Продолжить"
-  button_complete: "Complete"
+  button_complete: "Готово"
   button_copy: "Копировать"
   button_copy_to_clipboard: "Копировать в буфер обмена"
   button_copy_link_to_clipboard: "Копировать ссылку в буфер обмена"
@@ -2160,11 +2169,11 @@ ru:
   button_delete_permanently: "Удалить навсегда"
   button_delete_watcher: "Удаление наблюдателя %{name}"
   button_download: "Скачать"
-  button_disable: "Disable"
+  button_disable: "Отключить"
   button_duplicate: "Дублировать"
   button_duplicate_and_follow: "Скопировать и наблюдать"
   button_edit: "Правка"
-  button_enable: "Enable"
+  button_enable: "Включить"
   button_edit_associated_wikipage: "Редактировать связанную wiki-страницу: %{page_title}"
   button_expand_all: "Развернуть все"
   button_favorite: "Добавить в избранное"
@@ -2179,6 +2188,7 @@ ru:
   button_print: "Печать"
   button_quote: "Цитата"
   button_remove: Удалить
+  button_remove_permanently: "Удалить навсегда"
   button_remove_reminder: "Удалить напоминание"
   button_rename: "Переименовать"
   button_replace: "Заменить"
@@ -2251,25 +2261,25 @@ ru:
     copy_options:
       dependencies_label: "Копировать из проекта"
   create_project:
-    attributes_heading: "Fill in this mandatory information to work on your projects."
+    attributes_heading: "Заполните эту обязательную информацию, чтобы работать над своими проектами."
     template_label: "Использовать шаблон"
-    template_heading: "Select a project template to work with the most common project management methods, or create a project from scratch."
+    template_heading: "Выберите шаблон проекта, чтобы работать с наиболее распространенными методами управления проектами, или создайте проект с нуля."
     copy_options:
       dependencies_label: "Копировать из шаблона"
     blank_template:
-      label: "Blank project"
-      description: Start from scratch. Manually add project attributes, members and modules.
-    blank_description: No description provided.
+      label: "Пустой проект"
+      description: Начните с нуля. Вручную добавьте атрибуты, участников и модули проекта.
+    blank_description: Описание отсутствует.
   create_portfolio:
-    template_heading: "Select a portfolio template to work with the most common project management methods, or create a portfolio from scratch."
+    template_heading: "Выберите шаблон портфолио, чтобы работать с наиболее распространенными методами управления проектами, или создайте портфолио с нуля."
     blank_template:
-      label: "Blank portfolio"
-      description: Start from scratch. Manually add portfolio attributes, members and modules.
+      label: "Пустое портфолио"
+      description: Начните с нуля. Вручную добавьте атрибуты портфолио, участников и модули.
   create_program:
-    template_heading: "Select a program template to work with the most common project management methods, or create a program from scratch."
+    template_heading: "Выберите шаблон программы для работы с наиболее распространенными методами управления проектами или создайте программу с нуля."
     blank_template:
-      label: "Blank program"
-      description: Start from scratch. Manually add program attributes, members and modules.
+      label: "Пустая программа"
+      description: Начните с нуля. Вручную добавьте атрибуты, участников и модули программы.
   create_wiki_page: "Добавить новую wiki-страницу"
   create_wiki_page_button: "Wiki-страница"
   date:
@@ -2483,7 +2493,7 @@ ru:
       nextcloud_sso: Единый вход для Nextcloud хранения
       one_drive_sharepoint_file_storage: Файловое хранилище OneDrive/SharePoint
       placeholder_users: Пользователи-заполнители
-      portfolio_management: Portfolio management
+      portfolio_management: Управление портфолио
       project_list_sharing: Совместное использование списка проектов
       readonly_work_packages: Пакеты работ только для чтения
       scim_api: API сервера SCIM
@@ -2577,7 +2587,7 @@ ru:
         title: "Напишите внутренние комментарии только небольшой группы"
         description: " "
       portfolio_management:
-        description: Organize your work effectively by creating portfolios and programs with the portfolio management module.
+        description: Приведите Ваши проекты в соответствии с Вашими стратегическими целями, организовав их в портфолио и программы.
     teaser:
       title:
         one: "Остался день для пробного токена %{trial_plan}"
@@ -2785,7 +2795,7 @@ ru:
       attribute_not_found: "атрибут не найден: %{attribute}"
       model_not_found: "неверная модель атрибута: %{model}"
       resource_not_found: "ресурс не найден: %{resource}"
-      nested_rich_text_unsupported: "Nested rich text embedding currently not supported in export"
+      nested_rich_text_unsupported: "В настоящее время вложенные в текст вставки не поддерживаются при экспорте"
     units:
       hours: ч
       days: д
@@ -2863,17 +2873,21 @@ ru:
       new_features:
         header: "Читайте о новых возможностях и обновлениях продуктов."
         learn_about: "Узнайте больше о всех новых функциях"
-        missing: "There are no highlighted features yet."
+        missing: "Нет выделенных функций."
         #We need to include the version to invalidate outdated translations in other locales
-        "16_6":
+        "17_0":
           new_features_title: >
-            Релиз содержит различные новые функции и улучшения, такие как:
+            The release contains various new features and improvements, such as:
           new_features_list:
-            line_0: Рассчитанные значения для оценки проектов и подсчета баллов.
-            line_1: Иерархия типов атрибутов проекта.
-            line_2: Улучшение производительности.
-            line_3: Новая главная страница модуля "Документы".
-            line_4: Возможность изменения родительского элемента настраиваемого поля.
+            line_0: Real-time documents collaboration.
+            line_1: Ability to structure related projects into programs and portfolios to focus them on strategic goals (Enterprise add-on).
+            line_2: Better meeting management with draft mode, presentation mode, enhanced outcomes, and iCal subscription.
+            line_3: Updated SharePoint integration with more restrictive permissions (Enterprise add-on).
+            line_4: Redesigned project overview with new tabs, configurable widgets, and an improved layout.
+            line_5: Option to guard the privacy of users not working in the same project more strictly.
+            line_6: Improved project creation flow with better template selection.
+            line_7: Smarter global search including type and status, improving precision in several autocompleters.
+            line_8: Accessibility improvements with ALT texts and improved chart colors.
     links:
       upgrade_enterprise_edition: "Обновить до корпоративной версии"
       postgres_migration: "Перенос вашей установки в PostgreSQL"
@@ -3325,8 +3339,8 @@ ru:
   label_lock_user: "Заблокировать пользователя"
   label_logged_as: "Войти в систему как"
   label_login: "Войти"
-  label_custom_logo: "Custom logo desktop"
-  label_custom_logo_mobile: "Custom logo mobile"
+  label_custom_logo: "Пользовательский логотип компьютера"
+  label_custom_logo_mobile: "Пользовательский логотип мобильного устройства"
   label_custom_export_logo: "Пользовательский логотип экспорта"
   label_custom_export_cover: "Фон обложки для экспорта"
   label_custom_export_footer: "Пользовательское изображение нижнего колонтитула при экспорте"
@@ -3451,7 +3465,7 @@ ru:
   label_planning: "Планирование"
   label_please_login: "Пожалуйста, войдите в систему"
   label_plugins: "Плагины"
-  label_portfolio_plural: "Portfolios"
+  label_portfolio_plural: "Портфолио"
   label_modules_and_plugins: "Модули и плагины"
   label_precedes: "Предшествует"
   label_preferences: "Предпочтения"
@@ -3472,15 +3486,15 @@ ru:
   label_project_attribute_manage_link: "Управление атрибутами проекта"
   label_project_count: "Общее количество проектов"
   label_project_copy_notifications: "Уведомлять по электронной почте по ходу копирования проекта"
-  label_project_initiation_export_pdf: "Export PDF for %{project_creation_name}"
+  label_project_initiation_export_pdf: "Экспорт PDF для %{project_creation_name}"
   label_project_latest: "Последние проекты"
   label_project_default_type: "Разрешить пустой тип"
   label_project_hierarchy: "Иерархия проектов"
   label_project_mappings: "Проекты"
   label_project_new: "Новый проект"
-  label_project_initiation_request: "New project initiation request"
-  label_project_creation_wizard: "New project creation wizard"
-  label_project_mandate: "New project mandate"
+  label_project_initiation_request: "Запрос на инициирование нового проекта"
+  label_project_creation_wizard: "Мастер создания нового проекта"
+  label_project_mandate: "Новый мандат проекта"
   label_project_plural: "Проекты"
   label_project_list_plural: "Списки проектов"
   label_project_life_cycle: "Жизненный цикл проекта"
@@ -3530,7 +3544,7 @@ ru:
   label_repository_remove: "Удалить репозиторий"
   label_repository_root: "Корень хранилища"
   label_repository_plural: "Репозитории"
-  label_request_submission: "Request submission"
+  label_request_submission: "Отправка запроса"
   label_required: "требуется"
   label_requires: "требует выполнения"
   label_result_plural: "Результаты"
@@ -3581,7 +3595,7 @@ ru:
   label_subproject: "Подпроект"
   label_subproject_new: "Новый подпроект"
   label_subproject_plural: "Подпроекты"
-  label_subitems: "Subitems"
+  label_subitems: "Подпункты"
   label_subtask_plural: "Подзадачи"
   label_summary: "Сводка"
   label_system: "Система"
@@ -3590,7 +3604,7 @@ ru:
   label_tag: "Тег"
   label_team_planner: "Менеджер команды"
   label_template: "Шаблон"
-  label_templates: "Templates"
+  label_templates: "Шаблоны"
   label_text: "Длинный текст"
   label_this_month: "в этом месяце"
   label_this_week: "на этой неделе"
@@ -4006,9 +4020,6 @@ ru:
   permission_add_project: "Создание проектов"
   permission_add_portfolios: "Создать портфолио"
   permission_add_programs: "Создать программу"
-  permission_add_project_from_template: "Create project from template"
-  permission_add_portfolios_from_template: "Create portfolio from template"
-  permission_add_programs_from_template: "Создание программы из шаблона"
   permission_add_work_package_attachments: "Добавить вложения"
   permission_add_work_package_attachments_explanation: "Позволяет добавлять вложения без права редактирования пакетов работ"
   permission_add_internal_comments: "Написать внутренние комментарии"
@@ -4026,6 +4037,7 @@ ru:
   permission_comment_news: "Комментировать новость"
   permission_commit_access: "Возможность чтения/записи в репозиторий (commit)"
   permission_copy_projects: "Копировать проект"
+  permission_copy_projects_explanation: "In template projects, this permission has a secondary function, it allows the creation of new projects derived from the template."
   permission_copy_work_packages: "Дублировать пакеты работ"
   permission_create_backup: "Создание резервных копий"
   permission_delete_work_package_watchers: "Удалить наблюдателей"
@@ -4326,6 +4338,7 @@ ru:
   setting_emails_salutation: "Адрес пользователя в письмах с"
   setting_oauth_allow_remapping_of_existing_users: "Разрешить перераспределение существующих пользователей"
   setting_sendmail_location: "Расположение исполняемого файла sendmail"
+  setting_sendmail_arguments: "Аргументы для sendmail"
   setting_smtp_enable_starttls_auto: "Автоматически использовать STARTTLS, если таковые имеются"
   setting_smtp_ssl: "Использовать SSL-подключение"
   setting_smtp_address: "SMTP сервер"
@@ -4488,6 +4501,9 @@ ru:
   setting_work_package_list_default_highlighted_attributes: "Выделенные встроенные атрибуты по умолчанию"
   setting_working_days: "Рабочие дни"
   settings:
+    errors:
+      not_writable: "Эта настройка недоступна для записи и может быть изменена только администратором."
+      failed_to_update: "Настройка '%{name}' не может быть обновлена: %{message}"
     authentication:
       login: "Входное имя"
       registration: "Регистрация"
@@ -4571,7 +4587,8 @@ ru:
               label: "Боковая панель"
               description: "Добавьте все атрибуты проекта в область на правой боковой панели в обзоре проекта."
     project_initiation_request:
-      header_description: "OpenProject может сгенерировать пошаговый мастер, чтобы помочь менеджерам проектов заполнить запрос на инициацию проекта. Вы можете выбрать, какие атрибуты проекта должны быть включены и что делать с выходным документом."
+      header_description: >
+        OpenProject can generate a step-by-step wizard to help project managers fill out a project initiation request. You can choose which project attributes should be included and create a PDF artifact as a result.
       status:
         submitted: "%{wizard_name} был отправлен"
         submitted_description: "Нажмите на кнопку ниже, чтобы перейти к пакету работ для процесса подачи заявки."
@@ -4607,15 +4624,15 @@ ru:
         status_when_submitted_caption: "Статус, в который перейдет созданный пакет работ после отправки запроса."
         send_confirmation_email: "Отправить подтверждение по электронной почте пользователю, подавшему запрос на инициирование проекта"
         assignee: "Назначенный при отправке"
-        assignee_caption: "Пользователь или группа, назначенная на этот атрибут проекта, также станет назначенным в новом пакете работ."
+        assignee_caption_html: "The user or group assigned to this project attribute will also become the assignee of the new work package. This list includes active project attributes of type <i>User</i> only."
         confirmation_email_text: "Текст письма подтверждения"
         confirmation_email_default: "Здравствуйте,\n\nВы подали запрос на инициирование проекта **%{project_name}**. Сейчас он ожидает рассмотрения.\nЩелкните по ссылке ниже, чтобы получить доступ к пакету работ с Вашим запросом."
         work_package_comment: "Комментарий к пакету работ"
         work_package_comment_caption: "Выбранный выше адресат будет автоматически @указан в комментарии."
-        work_package_comment_default: "A project initiation request for **%{project_name}** was submitted and is awaiting review."
+        work_package_comment_default: "Запрос на инициализацию проекта **%{project_name}** был отправлен и ожидает рассмотрения."
     project_phase_definitions:
       heading: "Жизненный цикл проекта"
-      heading_description: "Project life cycle defines the project phases that can be used for your project planning and will appear in the overview page of each project. These attributes can be enabled or disabled but not re-ordered at a project level."
+      heading_description: "Жизненный цикл проекта определяет фазы проекта, которые могут быть использованы для планирования проекта и будут отображаться на странице обзора каждого проекта. Эти атрибуты могут быть включены или выключены, но не могут быть переупорядочены на уровне проекта."
       label_add: "Добавить"
       label_add_description: "Добавить определение фазы проекта"
       filter:
@@ -4689,7 +4706,7 @@ ru:
   text_project_custom_field_html: >
     Корпоративная версия добавит эти дополнительные дополнения для пользовательских полей проектов: <br> <ul> <li><b>Добавить пользовательские поля для проектов в ваш список проектов, чтобы создать представление портфолио проекта</b></li> </ul>
   text_custom_logo_instructions: >
-    The logo automatically scales to fit the header. For best results, upload a white logo on a transparent 130×47px image. You can add as much spacing inside that image as you like.
+    Логотип автоматически масштабируется, чтобы соответствовать заголовку. Для достижения наилучших результатов загрузите белый логотип на прозрачном фоне размером 130×47px. Вы можете добавить столько интервалов внутри этого изображения, сколько захотите.
   text_custom_export_logo_instructions: >
     Это логотип, который отображается при экспорте в формате PDF. Это должен быть файл изображения в формате PNG или JPEG. Рекомендуется использовать черный или цветной логотип на прозрачном или белом фоне.
   text_custom_export_cover_instructions: >
@@ -4765,6 +4782,7 @@ ru:
     Примечание: Если этот параметр включен, значок с вашим статусом установки будет отображен в панели администрирования <a href="%{information_panel_path}">%{information_panel_label}</a> и на домашней странице. Он отображается только администраторам. <br/> Знак будет проверять текущую версию OpenProject в официальной базе данных релизов OpenProject для оповещения вас о каких-либо обновлениях или известных уязвимостях. Для дополнительной информации, необходимой для проверки доступных обновлений, и о том как отключить эту проверку, пожалуйста, посетите <a href="%{more_info_url}">конфигурации документации</a>.
   text_own_membership_delete_confirmation: "Вы собираетесь удалить все или некоторые разрешения, доступные Вам. Вы не сможете редактировать проект после этого действия. Вы уверены?"
   text_permanent_delete_confirmation_checkbox_label: "Я понимаю, что это удаление невозможно отменить"
+  text_permanent_remove_confirmation_checkbox_label: "Я понимаю, что это удаление не может быть отменено"
   text_plugin_assets_writable: "Папка активов дополнения(plugin) доступна для записи"
   text_powered_by: "С использованием %{link}"
   text_project_identifier_info: "Разрешены только строчные буквы (a-z), цифры, тире и знаки подчеркивания, начинать с буквы нижнего регистра."
@@ -5079,7 +5097,7 @@ ru:
       unable_to_create_attachment: "Вложение не может быть создано"
       unable_to_create_attachment_permissions: "Вложение не может быть сохранено из-за отсутствия прав на файловую систему"
       user:
-        name_readonly: "The name attribute is read-only. Changes can be written through the attributes firstname and lastname."
+        name_readonly: "Атрибут Имя (name) доступен только для чтения. Изменения могут быть записаны через атрибуты Имя (firstname) и Фамилия (lastname)."
       render:
         context_not_parsable: "Предоставленного контекста не является ссылка на ресурс."
         unsupported_context: "Ресурс не поддерживается как контекст."
@@ -5094,10 +5112,10 @@ ru:
     resources:
       schema: "Схема"
     undisclosed:
-      parent: Undisclosed - The parent is invisible because of lacking permissions.
-      project: Undisclosed - The project is invisible because of lacking permissions.
+      parent: Нераскрыто - Родитель невидим из-за отсутствия разрешений.
+      project: Нераскрыто - Проект невидим из-за отсутствия разрешений.
       ancestor: Неизвестный - выбранный родитель невидим из-за отсутствия разрешений.
-      definingProject: Undisclosed - The project is invisible because of lacking permissions.
+      definingProject: Нераскрыто - Проект невидим из-за отсутствия разрешений.
   doorkeeper:
     pre_authorization:
       status: "Предавторизация"

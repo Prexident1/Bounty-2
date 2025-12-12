@@ -30,7 +30,7 @@
 
 require "spec_helper"
 
-RSpec.describe Projects::CreateArtifactWorkPackageService do
+RSpec.describe Projects::CreationWizard::CreateArtifactWorkPackageService do
   shared_let(:status_new) { create(:status, name: "New") }
   shared_let(:type) { create(:type, name: "Project initiation") }
   shared_let(:user_custom_field) { create(:user_project_custom_field, name: "Project Manager") }
@@ -207,9 +207,29 @@ RSpec.describe Projects::CreateArtifactWorkPackageService do
           .to have_received(:call)
           .with(container: artifact_work_package,
                 project_storage:,
-                file_path: "project_mandate",
+                file_path: "Project mandate",
                 filename: /#{project.identifier}_Project_mandate_#{artifact_work_package.status.name}_#{date}_\d+-\d+.pdf/,
                 file_data: instance_of(StringIO))
+      end
+
+      context "with another default language", with_settings: { default_language: :de } do
+        it "calls the nextcloud storage service using the localized name" do
+          result = instance.call
+          project = result.result
+
+          expect(result).to be_success
+          artifact_work_package = WorkPackage.find(project.project_creation_wizard_artifact_work_package_id)
+          expect(artifact_work_package.attachments.count).to eq(0)
+
+          date = Date.current.iso8601
+          expect(Storages::UploadFileService)
+            .to have_received(:call)
+                  .with(container: artifact_work_package,
+                        project_storage:,
+                        file_path: "Projektmandat",
+                        filename: /#{project.identifier}_Project_mandate_#{artifact_work_package.status.name}_#{date}_\d+-\d+.pdf/,
+                        file_data: instance_of(StringIO))
+        end
       end
 
       context "when service call fails" do

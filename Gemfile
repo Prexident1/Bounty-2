@@ -44,6 +44,8 @@ gem "responders", "~> 3.2"
 
 gem "ffi", "~> 1.15"
 
+gem "connection_pool", "~> 2.5.5"
+
 gem "rdoc", ">= 2.4.2"
 
 gem "doorkeeper", "~> 5.8.0"
@@ -83,7 +85,7 @@ gem "htmldiff"
 gem "stringex", "~> 2.8.5"
 
 # CommonMark markdown parser with GFM extension
-gem "commonmarker", "~> 2.5.0"
+gem "commonmarker", "~> 2.6.0"
 
 # HTML pipeline for transformations on text formatter output
 # such as sanitization or additional features
@@ -137,7 +139,7 @@ gem "rack-attack", "~> 6.8.0"
 gem "browser", "~> 6.2.0"
 
 # Providing health checks
-gem "okcomputer", "~> 1.19.0"
+gem "okcomputer", "~> 1.19.1"
 
 # Lograge to provide sane and non-verbose logging
 gem "lograge", "~> 0.14.0"
@@ -177,7 +179,7 @@ group :production do
 end
 
 gem "i18n-js", "~> 4.2.4"
-gem "rails-i18n", "~> 8.0.0"
+gem "rails-i18n", "~> 8.1.0"
 
 gem "sprockets", "~> 3.7.2" # lock sprockets below 4.0
 gem "sprockets-rails", "~> 3.5.1"
@@ -196,7 +198,7 @@ gem "aws-sdk-core", "~> 3.239"
 # File upload via fog + screenshots on travis
 gem "aws-sdk-s3", "~> 1.205"
 
-gem "openproject-token", "~> 8.2.0"
+gem "openproject-token", "~> 8.3.0"
 
 gem "plaintext", "~> 0.3.7"
 
@@ -417,6 +419,6 @@ gemfiles.each do |file|
   send(:eval_gemfile, file) if File.readable?(file)
 end
 
-gem "openproject-octicons", "~>19.31.1"
-gem "openproject-octicons_helper", "~>19.31.1"
-gem "openproject-primer_view_components", "~>0.78.0"
+gem "openproject-octicons", "~>19.32.0"
+gem "openproject-octicons_helper", "~>19.32.0"
+gem "openproject-primer_view_components", "~>0.78.1"

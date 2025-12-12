@@ -274,8 +274,8 @@ uk:
           Будь-яку інформацію про нараду, відсутню в шаблоні, буде втрачено. Продовжити?
         confirm_button: "Скасувати нараду"
     blankslate:
-      title: "Немає нарад"
-      desc: "Немає нарад, які відповідають критеріям активного фільтра."
+      title: "Зустрічей не знайдено"
+      desc: "Створіть зустріч або змініть параметри фільтра"
     label_export_pdf: "Експорт PDF"
     export:
       your_meeting_export: "Нарада експортується"
@@ -361,13 +361,16 @@ uk:
     presentation_mode:
       title: "Режим презентації"
       button_present: "Презентувати"
-      exit: "Exit presentation"
+      exit: "Завершити режим показу"
       current_item: "Поточний елемент"
       total_items: "%{current} з %{total}"
       previous: "Попереднє"
-      next: "Next"
-      no_items: "No agenda items"
-      no_items_flash: "There are no agenda items to present."
+      next: "Наступний"
+      no_items: "Не має плану зустрічі"
+      no_items_flash: "Не доданий план зустрічі."
+    ical_response:
+      update_failed: "Could not update participation status."
+      meeting_not_found: "Meeting not found for the given UID."
   meeting_section:
     untitled_title: "Розділ без назви"
     delete_confirmation: "Видалення цього розділу також призведе до видалення його елементів порядку денного. Ви впевнені?"
@@ -520,6 +523,9 @@ uk:
   label_agenda_item_move_to_bottom: "Перемістити в кінець"
   label_agenda_item_move_up: "Перемістити вгору"
   label_agenda_item_move_down: "Перемістити вниз"
+  label_agenda_item_duplicate: "Duplicate"
+  label_agenda_item_duplicate_in_next: "Duplicate in next occurrence"
+  label_agenda_item_duplicate_in_next_title: "Duplicate in next occurrence?"
   label_agenda_item_add_notes: "Додати примітки"
   label_agenda_item_add_outcome: "Додати результат"
   label_agenda_item_work_package_add: "Додати пакет робіт"
@@ -593,6 +599,8 @@ uk:
   text_agenda_item_not_editable_anymore: "Цей пункт порядку денного більше не можна редагувати."
   text_agenda_item_move_next_meeting: "Цей пункт буде перенесено на наступну нараду, що відбудеться %{date} о %{time}."
   text_agenda_item_moved_to_next_meeting: "Пункт порядку денного переміщено в нову нараду, що відбудеться %{date}"
+  text_agenda_item_duplicate_in_next_meeting: "Are you sure you want to add a copy of this agenda item to the next meeting, on %{date} at %{time}? Outcomes will not be duplicated."
+  text_agenda_item_duplicated_in_next_meeting: "Agenda item duplicated in the next meeting, on %{date}"
   text_work_package_has_no_upcoming_meeting_agenda_items: "Цей пакет робіт ще не заплановано в порядку денному майбутньої наради."
   text_agenda_item_move_next_meeting_cancelled: "Не вдається перейти до наступної наради, оскільки її скасовано."
   text_work_package_add_to_meeting_hint: 'Натисніть кнопку «Додати до наради», щоб додати цей пакет робіт до майбутньої наради.'

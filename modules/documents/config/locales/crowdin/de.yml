@@ -82,9 +82,11 @@ de:
       all: "Alle Dokumente"
       types: "Typen"
       collaboration_settings: "Echtzeit-Kollaboration"
-    last_updated_at: "Last saved %{time}."
+    last_updated_at: "Zuletzt gespeichert %{time}."
     active_editors: "Aktive Bearbeiter"
-    active_editors_count: "%{count} aktive Bearbeiter"
+    active_editors_count:
+      one: "Ein aktiver Bearbeiter"
+      other: "%{count} aktive Bearbeiter"
     label_attachment_author: "Autor des Dokuments"
     label_categories: "Kategorien"
     new_category: "Neue Kategorie"

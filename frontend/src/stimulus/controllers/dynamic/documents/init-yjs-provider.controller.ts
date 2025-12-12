@@ -31,6 +31,8 @@
 import { HocuspocusProvider } from '@hocuspocus/provider';
 import { Controller } from '@hotwired/stimulus';
 import { LiveCollaborationManager } from 'core-stimulus/helpers/live-collaboration-helpers';
+import type { Doc } from 'yjs';
+import * as Y from 'yjs';
 
 export default class extends Controller {
   static values = {
@@ -44,13 +46,18 @@ export default class extends Controller {
   declare readonly documentNameValue:string;
 
   connect():void {
-    LiveCollaborationManager.initializeYjsProvider(
-      new HocuspocusProvider({
-        url: this.hocuspocusUrlValue,
-        name: this.documentNameValue,
-        token: this.oauthTokenValue,
-        document: LiveCollaborationManager.ydoc,
-      })
-    );
+    const ydoc:Doc = new Y.Doc();
+    const provider = new HocuspocusProvider({
+      url: this.hocuspocusUrlValue,
+      name: this.documentNameValue,
+      token: this.oauthTokenValue,
+      document: ydoc,
+    });
+
+    LiveCollaborationManager.initializeYjsProvider(provider, ydoc);
+  }
+
+  disconnect():void {
+    LiveCollaborationManager.destroy();
   }
 }

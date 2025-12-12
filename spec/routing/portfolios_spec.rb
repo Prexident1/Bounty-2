@@ -28,28 +28,30 @@
 # See COPYRIGHT and LICENSE files for more details.
 # ++
 
-# Destroy confirmation dialog used when removing a storage from a project from within the project
-# by going to "Some project" -> Project settings -> Files.
-module Storages
-  module ProjectStorages
-    module Projects
-      class DestroyConfirmationDialogComponent < ApplicationComponent
-        include OpTurbo::Streamable
+require "spec_helper"
 
-        TEST_SELECTOR = "op-project-storages--delete-dialog"
+RSpec.describe PortfoliosController do
+  describe "index" do
+    it do
+      expect(get("/portfolios")).to route_to(
+        controller: "portfolios", action: "index"
+      )
+    end
+  end
 
-        def initialize(storage:)
-          super
-          @project_storage = storage
-        end
+  describe "new" do
+    it do
+      expect(get("/portfolios/new")).to route_to(
+        controller: "portfolios", action: "new", workspace_type: "portfolio"
+      )
+    end
+  end
 
-        def form_arguments
-          {
-            action: project_settings_project_storage_path(project_id: @project_storage.project, id: @project_storage),
-            method: :delete
-          }
-        end
-      end
+  describe "create" do
+    it do
+      expect(post("/portfolios")).to route_to(
+        controller: "portfolios", action: "create", workspace_type: "portfolio"
+      )
     end
   end
 end
