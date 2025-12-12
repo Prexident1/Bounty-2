@@ -39,7 +39,9 @@ module Queries::Projects::Filters::CustomFieldContext
     end
 
     def custom_fields(_context)
-      custom_field_class.visible
+      RequestStore.fetch("#{self}.custom_fields") do
+        custom_field_class.visible
+      end
     end
 
     def where_subselect_joins(custom_field)
