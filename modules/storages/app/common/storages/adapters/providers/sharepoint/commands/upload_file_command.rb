@@ -67,7 +67,7 @@ module Storages
             end
 
             def item_url(drive_id, location)
-              UrlBuilder.url(base_uri, "/v1.0/drives", drive_id, "/items", location.path)
+              UrlBuilder.url(base_uri, "/v1.0/drives", drive_id, "/items", location)
             end
 
             def upload_file(http, upload_url, io)
@@ -83,7 +83,7 @@ module Storages
             def fetch_file_info(http, drive_id, upload_response)
               file_id = upload_response[:id]
 
-              unless file_id.present?
+              if file_id.blank?
                 return Failure(Results::Error.new(payload: upload_response, source: self.class,
                                                   code: :error))
               end

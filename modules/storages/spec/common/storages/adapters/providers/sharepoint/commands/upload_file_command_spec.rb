@@ -43,40 +43,18 @@ module Storages
             let(:input_data) { Input::UploadFile.build(parent_location:, file_name:, io:).value! }
             let(:parent_location) { composite_identifier(nil) }
             let(:file_name) { "test-file.txt" }
-            let(:io) { StringIO.new("This is the file content.") }
+            let(:io) { StringIO.new("This is the blueprints of the first Death Star.") }
 
             it_behaves_like "storage adapter: command call signature", "upload_file"
 
             context "when uploading a file to the root folder", vcr: "sharepoint/upload_file_root" do
-              it "uploads the file" do
-                result = described_class.call(storage:, auth_strategy:, input_data:)
-
-                expect(result).to be_success
-
-                response = result.value!
-                expect(response).to be_a(Storages::Adapters::Results::StorageFile)
-                expect(response.name).to eq(file_name)
-                expect(response.mime_type).to eq("text/plain")
-                expect(response.id).to be_present
-                expect(response.location).to be_present
-              end
+              it_behaves_like "adapter upload_file_command: successful file upload"
             end
 
             context "when uploading a file to a sub-folder", vcr: "sharepoint/upload_file_subfolder" do
-              let(:parent_location) { composite_identifier("01ANJ53W7TITEF4WCHRBDKR7VMNUWZ33WD") }
+              let(:parent_location) { composite_identifier("01ANJ53W5P3SUY3ZCDTRA3KLXRGA5A2M3S") }
 
-              it "uploads the file" do
-                result = described_class.call(storage:, auth_strategy:, input_data:)
-
-                expect(result).to be_success
-
-                response = result.value!
-                expect(response).to be_a(Storages::Adapters::Results::StorageFile)
-                expect(response.name).to eq(file_name)
-                expect(response.mime_type).to eq("text/plain")
-                expect(response.id).to be_present
-                expect(response.location).to be_present
-              end
+              it_behaves_like "adapter upload_file_command: successful file upload"
             end
 
             context "when uploading a file to a non-existing folder", vcr: "sharepoint/upload_file_not_found" do
@@ -86,38 +64,35 @@ module Storages
               it_behaves_like "storage adapter: error response", :not_found
             end
 
-            context "when uploading a file that has a filename with non-ASCII characters", vcr: "sharepoint/upload_file_unicode" do
+            context "when uploading a file that has a filename with non-ASCII characters",
+                    vcr: "sharepoint/upload_file_unicode" do
               let(:file_name) { "🍑 is not spelled Pfürsich.txt" }
 
-              it "uploads the file" do
-                result = described_class.call(storage:, auth_strategy:, input_data:)
-
-                expect(result).to be_success
-
-                response = result.value!
-                expect(response).to be_a(Storages::Adapters::Results::StorageFile)
-                expect(response.name).to eq(file_name)
-                expect(response.mime_type).to eq("text/plain")
-                expect(response.id).to be_present
-                expect(response.location).to be_present
-              end
+              it_behaves_like "adapter upload_file_command: successful file upload"
             end
 
             context "when upload session creation fails", vcr: "sharepoint/upload_file_session_failed" do
               let(:parent_location) { composite_identifier("INVALID_ID") }
               let(:error_source) { described_class }
 
-              it_behaves_like "storage adapter: error response", :not_found
+              it_behaves_like "storage adapter: error response", :error
             end
 
-            context "when file upload fails", vcr: "sharepoint/upload_file_upload_failed" do
+            context "when file upload fails", vcr: "sharepoint/upload_file_root" do
               let(:parent_location) { composite_identifier(nil) }
+              let(:error_source) { described_class }
 
-              it "returns a failure" do
-                # This test would need a VCR cassette that simulates upload failure
-                # For now, we'll skip if the cassette doesn't exist
-                skip "VCR cassette for upload failure scenario needed"
+              before do
+                stub_request(:put, %r{https://.*\.sharepoint\.com/.*/uploadSession})
+                  .with(headers: { "Content-Range" => /bytes \d+-\d+\/\d+/ })
+                  .to_return(
+                    status: 403,
+                    body: { error: { code: "Forbidden", message: "Access denied" } }.to_json,
+                    headers: { "Content-Type" => "application/json" }
+                  )
               end
+
+              it_behaves_like "storage adapter: error response", :forbidden
             end
 
             private
@@ -131,4 +106,3 @@ module Storages
     end
   end
 end
-
