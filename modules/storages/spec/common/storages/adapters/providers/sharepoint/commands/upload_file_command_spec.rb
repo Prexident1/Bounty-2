@@ -52,13 +52,17 @@ module Storages
             end
 
             context "when uploading a file to a sub-folder", vcr: "sharepoint/upload_file_subfolder" do
-              let(:parent_location) { SharepointSpecHelper.composite_identifier(base_drive, "01ANJ53W5P3SUY3ZCDTRA3KLXRGA5A2M3S") }
+              let(:parent_location) do
+                SharepointSpecHelper.composite_identifier(base_drive, "01ANJ53W5P3SUY3ZCDTRA3KLXRGA5A2M3S")
+              end
 
               it_behaves_like "adapter upload_file_command: successful file upload"
             end
 
             context "when uploading a file to a non-existing folder", vcr: "sharepoint/upload_file_not_found" do
-              let(:parent_location) { SharepointSpecHelper.composite_identifier(base_drive, "01AZJL5PKU2WV3U3RKKFF4A7ZCWVBXRTEU") }
+              let(:parent_location) do
+                SharepointSpecHelper.composite_identifier(base_drive, "01AZJL5PKU2WV3U3RKKFF4A7ZCWVBXRTEU")
+              end
               let(:error_source) { described_class }
 
               it_behaves_like "storage adapter: error response", :not_found
@@ -94,7 +98,6 @@ module Storages
 
               it_behaves_like "storage adapter: error response", :forbidden
             end
-
           end
         end
       end

@@ -54,7 +54,9 @@ module Storages
 
             context "when creating a folder in a parent folder", vcr: "sharepoint/create_folder_parent" do
               let(:folder_name) { "Földer CreatedBy Çommand" }
-              let(:parent_location) { SharepointSpecHelper.composite_identifier(base_drive, "01ANJ53W7TITEF4WCHRBDKR7VMNUWZ33WD") }
+              let(:parent_location) do
+                SharepointSpecHelper.composite_identifier(base_drive, "01ANJ53W7TITEF4WCHRBDKR7VMNUWZ33WD")
+              end
               let(:path) { "/Marcello%20VCR/Folder%20with%20spaces/F%C3%B6lder%20CreatedBy%20%C3%87ommand" }
 
               it_behaves_like "adapter create_folder_command: successful folder creation"
@@ -62,7 +64,9 @@ module Storages
 
             context "when creating a folder in a non-existing parent folder", vcr: "sharepoint/create_folder_parent_not_found" do
               let(:folder_name) { "Földer CreatedBy Çommand" }
-              let(:parent_location) { SharepointSpecHelper.composite_identifier(base_drive, "01AZJL5PKU2WV3U3RKKFF4A7ZCWVBXRTEU") }
+              let(:parent_location) do
+                SharepointSpecHelper.composite_identifier(base_drive, "01AZJL5PKU2WV3U3RKKFF4A7ZCWVBXRTEU")
+              end
               let(:error_source) { described_class }
 
               it_behaves_like "storage adapter: error response", :not_found
