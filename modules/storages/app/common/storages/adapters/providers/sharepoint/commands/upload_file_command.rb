@@ -57,9 +57,7 @@ module Storages
               request_uri = "#{base}:#{UrlBuilder.path(file_name)}:/createUploadSession"
               payload = { item: { "@microsoft.graph.conflictBehavior" => "rename", name: file_name } }
 
-              handle_response(http.post(request_uri, json: payload)).fmap do |json|
-                json[:uploadUrl]
-              end
+              handle_response(http.post(request_uri, json: payload)).fmap { |json| json[:uploadUrl] }
             end
 
             def root_url(drive_id)

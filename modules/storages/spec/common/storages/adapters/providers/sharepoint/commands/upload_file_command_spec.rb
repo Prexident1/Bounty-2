@@ -41,7 +41,7 @@ module Storages
             let(:auth_strategy) { Registry["sharepoint.authentication.userless"].call }
             let(:base_drive) { "b!FeOZEMfQx0eGQKqVBLcP__BG8mq-4-9FuRqOyk3MXY9jo6leJDqrT7muzvmiWjFW" }
             let(:input_data) { Input::UploadFile.build(parent_location:, file_name:, io:).value! }
-            let(:parent_location) { composite_identifier(nil) }
+            let(:parent_location) { SharepointSpecHelper.composite_identifier(base_drive, nil) }
             let(:file_name) { "test-file.txt" }
             let(:io) { StringIO.new("This is the blueprints of the first Death Star.") }
 
@@ -52,13 +52,13 @@ module Storages
             end
 
             context "when uploading a file to a sub-folder", vcr: "sharepoint/upload_file_subfolder" do
-              let(:parent_location) { composite_identifier("01ANJ53W5P3SUY3ZCDTRA3KLXRGA5A2M3S") }
+              let(:parent_location) { SharepointSpecHelper.composite_identifier(base_drive, "01ANJ53W5P3SUY3ZCDTRA3KLXRGA5A2M3S") }
 
               it_behaves_like "adapter upload_file_command: successful file upload"
             end
 
             context "when uploading a file to a non-existing folder", vcr: "sharepoint/upload_file_not_found" do
-              let(:parent_location) { composite_identifier("01AZJL5PKU2WV3U3RKKFF4A7ZCWVBXRTEU") }
+              let(:parent_location) { SharepointSpecHelper.composite_identifier(base_drive, "01AZJL5PKU2WV3U3RKKFF4A7ZCWVBXRTEU") }
               let(:error_source) { described_class }
 
               it_behaves_like "storage adapter: error response", :not_found
@@ -72,14 +72,14 @@ module Storages
             end
 
             context "when upload session creation fails", vcr: "sharepoint/upload_file_session_failed" do
-              let(:parent_location) { composite_identifier("INVALID_ID") }
+              let(:parent_location) { SharepointSpecHelper.composite_identifier(base_drive, "INVALID_ID") }
               let(:error_source) { described_class }
 
               it_behaves_like "storage adapter: error response", :error
             end
 
             context "when file upload fails", vcr: "sharepoint/upload_file_root" do
-              let(:parent_location) { composite_identifier(nil) }
+              let(:parent_location) { SharepointSpecHelper.composite_identifier(base_drive, nil) }
               let(:error_source) { described_class }
 
               before do
@@ -95,11 +95,6 @@ module Storages
               it_behaves_like "storage adapter: error response", :forbidden
             end
 
-            private
-
-            def composite_identifier(item_id)
-              "#{base_drive}#{SharepointStorage::IDENTIFIER_SEPARATOR}#{item_id}"
-            end
           end
         end
       end
