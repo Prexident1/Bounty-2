@@ -62,11 +62,6 @@ GIT
       rspec (>= 3.10)
 
 PATH
-  remote: ../openproject-deutsche_bahn
-  specs:
-    openproject-deutsche_bahn (16.0.0)
-
-PATH
   remote: modules/auth_plugins
   specs:
     openproject-auth_plugins (1.0.0)
@@ -1652,7 +1647,6 @@ DEPENDENCIES
   openproject-bim!
   openproject-boards!
   openproject-calendar!
-  openproject-deutsche_bahn!
   openproject-documents!
   openproject-gantt!
   openproject-github_integration!
@@ -2033,7 +2027,6 @@ CHECKSUMS
   openproject-bim (1.0.0)
   openproject-boards (1.0.0)
   openproject-calendar (1.0.0)
-  openproject-deutsche_bahn (16.0.0)
   openproject-documents (1.0.0)
   openproject-gantt (1.0.0)
   openproject-github_integration (1.0.0)
