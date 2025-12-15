@@ -8,7 +8,7 @@ value:
     elements:
       - _type: HierarchyItem
         id: 1337
-        label: null
+        label: Imperial Troopers
         short: null
         weight: null
         formattedWeight: null
@@ -16,9 +16,8 @@ value:
         _links:
           self:
             href: /api/v3/custom_field_items/1337
-            name: null
-          parent:
-            href: null
+          branch:
+            href: /api/v3/custom_field_items/1337/branch
           children:
             - href: /api/v3/custom_field_items/1338
               name: Stormtroopers
@@ -37,21 +36,27 @@ value:
             name: Stormtroopers
           parent:
             href: /api/v3/custom_field_items/1337
-            name: null
+            name: Imperial Troopers
+          branch:
+            href: /api/v3/custom_field_items/1338/branch
           children:
             - href: /api/v3/custom_field_items/1340
               name: ST-377
             - href: /api/v3/custom_field_items/1341
               name: ST-422
       - _type: HierarchyItem
-        _hint: hierarchy item shortened for brevity
         id: 1340
         label: ST-377
         short: null
         weight: null
         formattedWeight: null
         depth: 2
-      - _hint: hierarchy item shortened for brevity
+        _links:
+          self:
+            href: /api/v3/custom_field_items/1340
+          branch:
+            href: /api/v3/custom_field_items/1340/branch
+          children: []
   _links:
     self:
       href: /api/v3/custom_field/42/items
