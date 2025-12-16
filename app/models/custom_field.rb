@@ -53,6 +53,8 @@ class CustomField < ApplicationRecord
 
   has_many :calculated_value_errors, dependent: :delete_all, inverse_of: "custom_field"
 
+  has_many :comments, class_name: "CustomComment", dependent: :delete_all, inverse_of: "custom_field"
+
   scope :hierarchy_root_and_children, -> { includes(hierarchy_root: { children: :children }) }
   scope :required, -> { where(is_required: true).where.not(field_format: "calculated_value") }
 
@@ -88,6 +90,7 @@ class CustomField < ApplicationRecord
 
   validates :multi_value, absence: true, unless: :multi_value_possible?
   validates :allow_non_open_versions, absence: true, unless: :allow_non_open_versions_possible?
+  validates :has_comment, absence: true, unless: :can_have_comment?
 
   before_validation :check_searchability
   after_destroy :destroy_help_text
@@ -355,6 +358,10 @@ class CustomField < ApplicationRecord
 
   def allow_non_open_versions_possible?
     version?
+  end
+
+  def can_have_comment?
+    is_a?(ProjectCustomField)
   end
 
   ##
