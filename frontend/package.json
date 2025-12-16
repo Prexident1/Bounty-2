@@ -13,7 +13,7 @@
     "@angular-eslint/schematics": "20.7.0",
     "@angular-eslint/template-parser": "20.7.0",
     "@angular/language-service": "20.3.15",
-    "@eslint/js": "^9.39.1",
+    "@eslint/js": "^9.39.2",
     "@html-eslint/eslint-plugin": "^0.50.0",
     "@html-eslint/parser": "^0.50.0",
     "@jsdevtools/coverage-istanbul-loader": "3.0.5",
