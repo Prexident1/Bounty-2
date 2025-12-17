@@ -28,11 +28,11 @@ module ::Webhooks
               .compact
               .uniq
 
-          count = selected_events.count
+          count = selected_events.size
           if count <= 3
             selected_events.join(", ")
           else
-            content_tag("span", count, class: "badge")
+            render(Primer::Beta::Counter.new(count:))
           end
         end
 
@@ -42,17 +42,17 @@ module ::Webhooks
 
         def selected_projects
           if webhook.all_projects?
-            return "(#{I18n.t(:label_all)})"
+            return render(Primer::Beta::Label.new(scheme: :accent)) { I18n.t(:"webhooks.outgoing.form.project_ids.all") }
           end
 
-          selected = webhook.projects.map(&:name)
-
-          if selected.empty?
-            "(#{I18n.t(:label_all)})"
-          elsif selected.size <= 3
+          count = webhook.projects.size
+          case count
+          when 0
+            render(Primer::Beta::Label.new(scheme: :accent)) { I18n.t(:"webhooks.outgoing.form.project_ids.all") }
+          when 1..3
             webhook.projects.pluck(:name).join(", ")
           else
-            content_tag("span", selected, class: "badge")
+            render(Primer::Beta::Counter.new(count:))
           end
         end
 
