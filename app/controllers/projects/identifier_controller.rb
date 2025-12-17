@@ -37,7 +37,8 @@ class Projects::IdentifierController < ApplicationController
   def update
     service_call = Projects::UpdateService
                      .new(user: current_user,
-                          model: @project)
+                          model: @project,
+                          contract_class: Projects::UpdateEditAttributesContract)
                      .call(identifier: permitted_params.project[:identifier])
 
     if service_call.success?
