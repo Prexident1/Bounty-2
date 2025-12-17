@@ -1197,6 +1197,8 @@ en:
     global_search:
       all_projects: "In all projects"
       close_search: "Close search"
+      items_available: "%{count} items available"
+      direct_hit_available: "Work package with exact ID found. Press Enter to open it."
       current_project_and_all_descendants: "In this project + subprojects"
       current_project: "In this project"
       recently_viewed: "Recently viewed"
