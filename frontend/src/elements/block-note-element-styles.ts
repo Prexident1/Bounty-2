@@ -57,4 +57,7 @@ const blockNoteStylesContent = `
 }
 `;
 
-export default blockNoteStylesContent;
+const blockNoteStylesheet = new CSSStyleSheet();
+blockNoteStylesheet.replaceSync(blockNoteStylesContent);
+
+export { blockNoteStylesheet };
