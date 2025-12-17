@@ -68,7 +68,12 @@ class RepresentedWebhookJob < WebhookJob
 
   def represented_payload
     payload_representer_class
-      .create(resource, current_user: User.current, embed_links: true)
+      .create(resource, current_user: user_for_representation, embed_links: true)
+  end
+
+  def user_for_representation
+    # Default fallback for background jobs where User.current is nil
+    User.system
   end
 
   def payload_key

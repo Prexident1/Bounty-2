@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -27,11 +29,26 @@
 #++
 
 class WorkPackageWebhookJob < RepresentedWebhookJob
+  attr_reader :journal
+
+  def perform(webhook_id, resource, event_name)
+    # Handle both Journal (new) and WorkPackage (backward compatibility)
+    @journal = resource.is_a?(Journal) ? resource : nil
+    @resource = @journal ? @journal.journable : resource
+
+    super(webhook_id, @resource, event_name)
+  end
+
   def payload_key
     :work_package
   end
 
   def payload_representer_class
     ::API::V3::WorkPackages::WorkPackageRepresenter
+  end
+
+  def user_for_representation
+    # Fall back to User.system for backward compatibility or if user deleted
+    journal&.user || User.system
   end
 end

@@ -166,4 +166,116 @@ RSpec.describe WorkPackageWebhookJob, :webmock, type: :model do
       end
     end
   end
+
+  describe "webhook with updater from journal" do
+    let(:author) { create(:user, firstname: "Original", lastname: "Author") }
+    let(:updater) { create(:user, firstname: "Update", lastname: "User") }
+    let(:work_package) { create(:work_package, author:, subject: title) }
+    let(:journal) do
+      work_package.add_journal(user: updater, notes: "Updated the work package")
+      work_package.save!
+      work_package.journals.last
+    end
+
+    it_behaves_like "a work package webhook call" do
+      let(:event) { "work_package:updated" }
+      let(:job) { described_class.perform_now webhook.id, journal, event }
+
+      it "shows updater name in webhook payload, not author" do
+        subject
+        expect(stub).to have_been_requested
+
+        log = Webhooks::Log.last
+        payload = JSON.parse(log.request_body)
+
+        # Verify the webhook payload structure
+        work_package_data = payload["work_package"]
+        links = work_package_data["_links"]
+
+        # Check that author link still points to original author (this doesn't change)
+        expect(links.dig("author", "href")).to include("/api/v3/users/#{author.id}")
+
+        # Verify updater context is used in the payload
+        payload_str = payload.to_json
+
+        # The updater's ID should appear in permission-based action links
+        expect(payload_str).to include("users/#{updater.id}")
+
+        # The payload should reference both author (creator) and updater
+        user_ids_in_payload = payload_str.scan(/\/api\/v3\/users\/(\d+)/).flatten.uniq.map(&:to_i)
+        expect(user_ids_in_payload).to include(author.id) # Original creator
+        expect(user_ids_in_payload).to include(updater.id) # Person who made the update
+
+        # The updater appears in action links (like addWatcher) generated with their permissions
+        # This ensures webhook consumers can identify who triggered the update
+      end
+    end
+  end
+
+  describe "backward compatibility with work_package parameter" do
+    it_behaves_like "a work package webhook call" do
+      let(:event) { "work_package:created" }
+      let(:job) { described_class.perform_now webhook.id, work_package, event }
+
+      it "still works when passing work_package directly" do
+        expect { subject }.not_to raise_error
+        expect(stub).to have_been_requested
+      end
+    end
+  end
+
+  describe "when journal user has been deleted" do
+    let(:updater) { create(:user) }
+    let(:journal) do
+      work_package.add_journal(user: updater, notes: "Updated")
+      work_package.save!
+      work_package.journals.last
+    end
+
+    before { updater.destroy }
+
+    it_behaves_like "a work package webhook call" do
+      let(:event) { "work_package:updated" }
+      let(:job) { described_class.perform_now webhook.id, journal, event }
+
+      it "falls back to system user gracefully" do
+        expect { subject }.not_to raise_error
+        expect(stub).to have_been_requested
+      end
+    end
+  end
+
+  describe "triggering work package with journal and admin custom field (PR #16912 regression)" do
+    shared_let(:project) { work_package.project }
+    shared_let(:custom_field) do
+      create(:project_custom_field, :string, admin_only: true, projects: [project])
+    end
+    shared_let(:custom_value) do
+      create(:custom_value,
+             custom_field:,
+             customized: project,
+             value: "wat")
+    end
+    let(:updater) { create(:admin) }
+    let(:journal) do
+      work_package.add_journal(user: updater, notes: "Updated")
+      work_package.save!
+      work_package.journals.last
+    end
+
+    it_behaves_like "a work package webhook call" do
+      let(:event) { "work_package:updated" }
+      let(:job) { described_class.perform_now webhook.id, journal, event }
+
+      it "includes custom field value with journal parameter" do
+        subject
+
+        expect(stub).to have_been_requested
+
+        log = Webhooks::Log.last
+        embedded_project = JSON.parse(log.request_body)["work_package"]["_embedded"]["project"]
+        expect(embedded_project[custom_field.attribute_name(:camel_case)]).to eq "wat"
+      end
+    end
+  end
 end
