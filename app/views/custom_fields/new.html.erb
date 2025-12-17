@@ -48,20 +48,20 @@ See COPYRIGHT and LICENSE files for more details.
   <%= error_messages_for "custom_field" %>
 
   <% content_controller "admin--custom-fields",
-                        "admin--custom-fields-format-config-value": OpenProject::CustomFieldFormatDependent.stimulus_config,
                         "admin--custom-fields-format-value": @custom_field.field_format,
-                        "admin--custom-fields-hierarchy-enabled-value": EnterpriseToken.allows_to?(:custom_field_hierarchies) %>
+                        "admin--custom-fields-hierarchy-enabled-value": EnterpriseToken.allows_to?(:custom_field_hierarchies),
+                        "admin--custom-fields-item-count-value": @custom_field.custom_options.size %>
 
-  <%= labelled_tabular_form_for @custom_field,
-                                as: :custom_field,
-                                url: custom_fields_path,
-                                html: { id: "custom_field_form", class: "-wide-labels" } do |f| %>
-    <%= render partial: "form", locals: { f: f } %>
+  <%=
+    settings_primer_form_with(
+      model: @custom_field,
+      scope: :custom_field,
+      url: custom_fields_path,
+      html: { id: "custom_field_form" }
+    ) do |f|
+  %>
+    <%= render partial: "form", locals: { f: } %>
     <%= hidden_field_tag "type", @custom_field.type %>
-    <%= styled_button_tag t(:button_save),
-                          class: "-primary -with-icon icon-checkmark",
-                          data: {
-                            "admin--custom-fields-target": "submitButton"
-                          } %>
+    <%= render CustomFields::Save.new(f, data: { admin__custom_fields_target: "submitButton" }) %>
   <% end %>
 <% end %>

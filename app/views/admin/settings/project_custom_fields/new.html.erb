@@ -40,15 +40,20 @@ See COPYRIGHT and LICENSE files for more details.
 <% else %>
   <% content_controller "admin--custom-fields",
                         "admin--custom-fields-format-value": @custom_field.field_format,
-                        "admin--custom-fields-format-config-value": OpenProject::CustomFieldFormatDependent.stimulus_config %>
+                        "admin--custom-fields-item-count-value": @custom_field.custom_options.size %>
 
-  <%= labelled_tabular_form_for @custom_field, as: :custom_field,
-                                               url: admin_settings_project_custom_fields_path,
-                                               html: { id: "custom_field_form" } do |f| %>
-    <%= render partial: "custom_fields/form", locals: { f: f, custom_field: @custom_field } %>
+  <%=
+    settings_primer_form_with(
+      model: @custom_field,
+      scope: :custom_field,
+      url: admin_settings_project_custom_fields_path,
+      html: { id: "custom_field_form" }
+    ) do |f|
+  %>
+    <%= render partial: "custom_fields/form", locals: { f: } %>
     <% if @custom_field.new_record? %>
       <%= hidden_field_tag "type", @custom_field.type %>
     <% end %>
-    <%= styled_button_tag t(:button_save), class: "-highlight -with-icon icon-checkmark" %>
+    <%= render CustomFields::Save.new(f) %>
   <% end %>
 <% end %>
