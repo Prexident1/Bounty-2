@@ -28,23 +28,31 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-class WorkPackages::Reminder::RemindAtDate < ApplicationForm
-  form do |reminder_form|
-    reminder_form.text_field(
-      name: :remind_at_date,
-      type: "date",
-      value: @initial_value,
-      placeholder: I18n.t(:label_date),
-      label: I18n.t(:label_date),
-      leading_visual: { icon: :calendar },
-      required: true,
-      autofocus: false
-    )
-  end
+module Reminders
+  class FormValidationService
+    attr_reader :input_id
 
-  def initialize(initial_value: DateTime.now.strftime("%Y-%m-%d"))
-    super()
+    def initialize(user:, model:, contract_class:, input_id: nil)
+      @validation_service = Reminders::SetAttributesService.new(user:, model:, contract_class:)
+      @input_id = input_id&.to_sym
+    end
 
-    @initial_value = initial_value
+    def call(params)
+      validation_result = @validation_service.call(params)
+
+      if input_id_specified?
+        (remind_at_inputs - [input_id]).each { validation_result.errors.delete(it) }
+      end
+
+      validation_result
+    end
+
+    private
+
+    def input_id_specified?
+      input_id.present? && remind_at_inputs.include?(input_id)
+    end
+
+    def remind_at_inputs = %i[remind_at_date remind_at_time]
   end
 end
